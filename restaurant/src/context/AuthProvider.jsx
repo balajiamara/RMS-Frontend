@@ -18,7 +18,12 @@ export default function AuthProvider({ children }) {
 
   // keep a stable ref to avoid re-creating functions (helps with event listeners)
   const mountedRef = useRef(true);
-  useEffect(() => { return () => { mountedRef.current = false; }; }, []);
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
 
   // stable setUser wrapper (won't change identity)
   const setUser = useCallback((u) => {

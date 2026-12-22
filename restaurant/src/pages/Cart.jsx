@@ -1,19 +1,21 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
+import Container from "react-bootstrap/Container";
+import Row from "react-bootstrap/Row";
+import Col from "react-bootstrap/Col";
+import { ShoppingBag, ArrowLeft, Trash2, ShieldCheck, Sparkles, ArrowRight, Tag } from "lucide-react";
 
 const API_BASE =
-  import.meta.env.VITE_API_BASE?.replace(/\/+$/, "") || 
+  import.meta.env.VITE_API_BASE?.replace(/\/+$/, "") ||
   "https://rms-i0wj.onrender.com";
-  // "http://127.0.0.1:8000"
 
 export default function CartPage() {
   const [items, setItems] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [placing, setPlacing] = useState(false);
   const [error, setError] = useState("");
   const nav = useNavigate();
 
-  // Load cart items from backend
   async function fetchCart() {
     setLoading(true);
     setError("");
@@ -39,88 +41,31 @@ export default function CartPage() {
 
   useEffect(() => {
     fetchCart();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const totalPrice = useMemo(
+  const subtotal = useMemo(
     () =>
       items.reduce(
-        (sum, it) => sum + (parseInt(it.Price, 10) || 0),
+        (sum, it) => sum + (parseFloat(it.Price) || 0) * (it.quantity || 1),
         0
       ),
     [items]
   );
 
-  // async function handlePlaceOrder() {
-  //   if (!items.length) {
-  //     alert("Your cart is empty");
-  //     return;
-  //   }
+  const deliveryFee = subtotal > 0 ? 49 : 0;
+  const taxes = Math.round(subtotal * 0.05); // 5% GST
+  const grandTotal = subtotal + deliveryFee + taxes;
 
-  //   try {
-  //     setPlacing(true);
-  //     const res = await fetch(`${API_BASE}/place_order/`, {
-  //       method: "POST",
-  //       credentials: "include",
-  //       headers: {
-  //         "Content-Type": "application/json",
-  //       },
-  //       body: JSON.stringify({}), // view doesn't need body
-  //     });
-
-  //     const data = await res.json().catch(() => ({}));
-
-  //     if (!res.ok) {
-  //       throw new Error(data.error || data.msg || `Status ${res.status}`);
-  //     }
-
-  //     // Build message with all order info
-  //     const itemsLines = items
-  //       .map(
-  //         (it) =>
-  //           `- ${it.DishName} — ₹${it.Price}`
-  //       )
-  //       .join("\n");
-
-  //     const msg =
-  //       "Thanks for ordering!\n\n" +
-  //       `Order ID: ${data.order_id}\n` +
-  //       `Total Price: ₹${data.total_price}\n` +
-  //       `Approx Total Time: 30 minutes\n` +
-  //       `Estimated Delivery Time: ${data.expected_delivery}\n\n` +
-  //       "Ordered Items:\n" +
-  //       itemsLines;
-
-  //     alert(msg);
-
-  //     // Backend already cleared session cart, so clear UI too
-  //     setItems([]);
-  //     // Optional: go back to menu after order
-  //     nav("/menu");
-  //   } catch (e) {
-  //     console.error("Place order error:", e);
-  //     alert("Failed to place order: " + (e.message || "unknown"));
-  //   } finally {
-  //     setPlacing(false);
-  //   }
-  // }
-
-
-      async function handlePlaceOrder() {
-    if (!items.length) {
-      alert("Your cart is empty");
-      return;
-    }
+  async function handlePlaceOrder() {
+    if (!items.length) return;
 
     try {
       setPlacing(true);
       const res = await fetch(`${API_BASE}/place_order/`, {
         method: "POST",
         credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({}), // view doesn't need body
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({}),
       });
 
       const data = await res.json().catch(() => ({}));
@@ -129,15 +74,12 @@ export default function CartPage() {
         throw new Error(data.error || data.msg || `Status ${res.status}`);
       }
 
-      // navigate to checkout page and pass order info
       nav("/checkout", {
         state: {
           order_id: data.order_id,
-          total_price: data.total_price,
+          total_price: data.total_price || grandTotal,
         },
       });
-
-      // do not clear UI here — Checkout will handle it
     } catch (e) {
       console.error("Place order error:", e);
       alert("Failed to place order: " + (e.message || "unknown"));
@@ -146,87 +88,119 @@ export default function CartPage() {
     }
   }
 
-
   return (
-    <div style={{ padding: 20, maxWidth: 800, margin: "0 auto" }}>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: 16,
-        }}
-      >
-        <h2>Your Cart</h2>
-        <button onClick={() => nav("/menu")} style={{ padding: "6px 10px" }}>
-          ← Back to Menu
-        </button>
+    <Container className="py-4" style={{ maxWidth: "1000px" }}>
+      <div className="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <div className="badge-glass badge-coral mb-2">
+            <ShoppingBag size={14} className="text-rose-400" />
+            <span>Shopping Basket ({items.length} Items)</span>
+          </div>
+          <h2 className="display-6 fw-extrabold text-white mb-0">Your Gourmet <span className="text-gradient-coral">Order</span></h2>
+        </div>
+
+        <Link to="/menu" className="btn-glass d-inline-flex align-items-center gap-2">
+          <ArrowLeft size={16} />
+          <span>Back to Menu</span>
+        </Link>
       </div>
 
-      {loading && <p>Loading cart...</p>}
-      {error && <p style={{ color: "red" }}>{error}</p>}
+      {error && <div className="glass-card p-4 text-center text-danger mb-4">{error}</div>}
 
-      {items.length === 0 && !loading ? (
-        <p>Your cart is empty.</p>
+      {loading ? (
+        <div className="glass-card p-5 text-center my-4">
+          <div className="skeleton mx-auto mb-3" style={{ height: "40px", width: "50%" }} />
+          <div className="skeleton mx-auto mb-2" style={{ height: "20px", width: "70%" }} />
+        </div>
+      ) : items.length === 0 ? (
+        <div className="glass-card p-5 text-center my-4">
+          <ShoppingBag size={64} className="text-muted mb-3" />
+          <h4 className="fw-bold text-white mb-2">Your Basket is Empty</h4>
+          <p className="text-muted small mb-4">Looks like you haven't added any gourmet dishes yet.</p>
+          <Link to="/menu" className="btn-coral px-4 py-3 text-decoration-none d-inline-flex align-items-center gap-2">
+            <Sparkles size={18} />
+            <span>Explore Menu & Order</span>
+          </Link>
+        </div>
       ) : (
-        <>
-          <ul style={{ listStyle: "none", padding: 0 }}>
-            {items.map((it) => {
-              const id = it.DishId ?? it.id ?? it.dishid;
-              return (
-                <li
-                  key={id}
-                  style={{
-                    background: "#fff",
-                    marginBottom: 10,
-                    padding: 10,
-                    borderRadius: 6,
-                    boxShadow: "0 1px 4px rgba(0,0,0,.06)",
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                  }}
-                >
-                  <div>
-                    <strong>{it.DishName}</strong>
-                    <div style={{ fontSize: 13, color: "#555" }}>
-                      {it.Category} • {it.Ingredients}
+        <Row className="g-4">
+          {/* Cart Items List */}
+          <Col lg={7}>
+            <div className="d-flex flex-column gap-3">
+              {items.map((it) => {
+                const id = it.DishId ?? it.id ?? it.dishid;
+                const qty = it.quantity || 1;
+                const lineTotal = (parseFloat(it.Price) || 0) * qty;
+
+                return (
+                  <div key={id} className="glass-card p-3 d-flex align-items-center gap-3">
+                    <img
+                      src={it.Image || "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=300&q=80"}
+                      alt={it.DishName}
+                      className="rounded-3"
+                      style={{ width: "90px", height: "80px", objectFit: "cover" }}
+                    />
+
+                    <div className="flex-grow-1">
+                      <div className="text-muted small" style={{ fontSize: "0.75rem" }}>{it.Category}</div>
+                      <h5 className="fw-bold text-white mb-1">{it.DishName}</h5>
+                      <span className="text-muted small">Qty: <strong className="text-white">{qty}</strong> × ₹{it.Price}</span>
+                    </div>
+
+                    <div className="text-end">
+                      <div className="fw-extrabold text-white fs-5">₹{lineTotal}</div>
                     </div>
                   </div>
-                  <div style={{ fontWeight: 600 }}>₹{it.Price}</div>
-                </li>
-              );
-            })}
-          </ul>
-
-          <div
-            style={{
-              marginTop: 16,
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-            }}
-          >
-            <div style={{ fontSize: 16, fontWeight: 700 }}>
-              Total: ₹{totalPrice}
+                );
+              })}
             </div>
-            <button
-              onClick={handlePlaceOrder}
-              disabled={placing}
-              style={{
-                padding: "10px 16px",
-                borderRadius: 6,
-                border: "none",
-                cursor: "pointer",
-                color: "#fff",
-                background: "#28a745",
-              }}
-            >
-              {placing ? "Placing..." : "Place Order"}
-            </button>
-          </div>
-        </>
+          </Col>
+
+          {/* Order Summary Sidebar */}
+          <Col lg={5}>
+            <div className="glass-card p-4 sticky-top" style={{ top: "100px" }}>
+              <h4 className="fw-bold text-white mb-4 pb-3 border-bottom border-secondary">Order Summary</h4>
+
+              <div className="d-flex justify-content-between text-muted mb-2">
+                <span>Subtotal</span>
+                <span className="text-white fw-semibold">₹{subtotal}</span>
+              </div>
+
+              <div className="d-flex justify-content-between text-muted mb-2">
+                <span>Express Delivery Fee</span>
+                <span className="text-emerald-400 fw-semibold">₹{deliveryFee}</span>
+              </div>
+
+              <div className="d-flex justify-content-between text-muted mb-3">
+                <span>Taxes & GST (5%)</span>
+                <span className="text-white fw-semibold">₹{taxes}</span>
+              </div>
+
+              <div className="pt-3 border-top border-secondary d-flex justify-content-between align-items-center mb-4">
+                <div>
+                  <span className="text-muted small d-block">Grand Total</span>
+                  <span className="fs-3 fw-extrabold text-gradient-coral">₹{grandTotal}</span>
+                </div>
+                <span className="badge-green">Estimated 25 mins</span>
+              </div>
+
+              <button
+                onClick={handlePlaceOrder}
+                disabled={placing}
+                className="btn-coral w-100 py-3 fs-6 d-flex align-items-center justify-content-center gap-2"
+              >
+                <span>{placing ? "Processing Order..." : "Proceed to Checkout"}</span>
+                <ArrowRight size={18} />
+              </button>
+
+              <div className="d-flex align-items-center justify-content-center gap-2 text-muted small mt-3">
+                <ShieldCheck size={16} className="text-emerald-400" />
+                <span>100% Encrypted Stripe Payment</span>
+              </div>
+            </div>
+          </Col>
+        </Row>
       )}
-    </div>
+    </Container>
   );
 }

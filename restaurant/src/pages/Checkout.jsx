@@ -1,12 +1,14 @@
-// src/pages/Checkout.jsx
 import React, { useEffect, useState, useMemo } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, Link } from "react-router-dom";
+import Container from "react-bootstrap/Container";
+import Row from "react-bootstrap/Row";
+import Col from "react-bootstrap/Col";
 import { loadStripe } from "@stripe/stripe-js";
 import { Elements, CardElement, useStripe, useElements } from "@stripe/react-stripe-js";
+import { CreditCard, CheckCircle2, ShieldCheck, ArrowRight, PackageCheck, UtensilsCrossed } from "lucide-react";
 
 const API_BASE =
-  import.meta.env.VITE_API_BASE?.replace(/\/+$/, "") || "https://rms-i0wj.onrender.com" 
-  // "http://127.0.0.1:8000";
+  import.meta.env.VITE_API_BASE?.replace(/\/+$/, "") || "https://rms-i0wj.onrender.com";
 
 function StripeForm({ orderId, onSuccess, markPaidLocally }) {
   const stripe = useStripe();
@@ -19,20 +21,19 @@ function StripeForm({ orderId, onSuccess, markPaidLocally }) {
     setMsg("");
 
     if (!stripe || !elements) {
-      setMsg("Payment system not ready.");
+      setMsg("Payment gateway loading... please wait.");
       return;
     }
 
     const card = elements.getElement(CardElement);
     if (!card) {
-      setMsg("Card element missing.");
+      setMsg("Card details field missing.");
       return;
     }
 
     setProcessing(true);
 
     try {
-      // 1) ask server for clientSecret + intent status
       const resp = await fetch(`${API_BASE}/create-payment-intent/`, {
         method: "POST",
         credentials: "include",
@@ -44,13 +45,11 @@ function StripeForm({ orderId, onSuccess, markPaidLocally }) {
       let data;
       try { data = JSON.parse(text); } catch { data = { raw: text }; }
 
-      console.log("create-payment-intent ->", resp.status, data);
-
       if (!resp.ok) {
         if (resp.status === 401 || resp.status === 403) {
-          setMsg("You are not authenticated. Please log in and try again.");
+          setMsg("Session expired. Please log in again.");
         } else {
-          setMsg(data.error || data.msg || `Failed to create payment intent (${resp.status})`);
+          setMsg(data.error || data.msg || `Payment setup failed (${resp.status})`);
         }
         setProcessing(false);
         return;
@@ -58,23 +57,18 @@ function StripeForm({ orderId, onSuccess, markPaidLocally }) {
 
       const clientSecret = data.clientSecret;
       const intentStatus = data.status;
-      console.log("intent status:", intentStatus);
 
-      // If the PaymentIntent already succeeded, skip confirm (it's already paid)
       if (intentStatus === "succeeded") {
-        setMsg("Payment already completed.");
-        markPaidLocally();    // tell parent to show success UI
-        onSuccess && onSuccess(orderId); // optional callback
+        setMsg("Payment already completed!");
+        markPaidLocally();
+        onSuccess && onSuccess(orderId);
         setProcessing(false);
         return;
       }
 
-      // 2) confirm card payment on the client
       const result = await stripe.confirmCardPayment(clientSecret, {
         payment_method: { card },
       });
-
-      console.log("stripe.confirmCardPayment result:", result);
 
       if (result.error) {
         setMsg(result.error.message || "Payment failed");
@@ -83,29 +77,48 @@ function StripeForm({ orderId, onSuccess, markPaidLocally }) {
       }
 
       if (result.paymentIntent && result.paymentIntent.status === "succeeded") {
-        setMsg("Payment succeeded!");
+        setMsg("Payment Succeeded!");
         markPaidLocally();
         onSuccess && onSuccess(orderId);
       } else {
-        setMsg("Payment processing. Check your orders page shortly.");
+        setMsg("Payment processing. Check your orders shortly.");
       }
     } catch (err) {
-      console.error("StripeForm error:", err);
-      setMsg(err.message || "Unexpected error");
+      console.error("Stripe error:", err);
+      setMsg(err.message || "Unexpected payment error");
     } finally {
       setProcessing(false);
     }
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <div style={{ maxWidth: 400, marginBottom: 12 }}>
-        <CardElement />
+    <form onSubmit={handleSubmit} className="mt-3">
+      <div className="p-3 mb-4 rounded-3" style={{
+        background: "rgba(15, 23, 42, 0.8)",
+        border: "1px solid rgba(255, 255, 255, 0.15)"
+      }}>
+        <CardElement options={{
+          style: {
+            base: {
+              fontSize: '16px',
+              color: '#ffffff',
+              '::placeholder': { color: '#94a3b8' },
+            },
+            invalid: { color: '#f43f5e' },
+          },
+        }} />
       </div>
-      <button disabled={processing}>
-        {processing ? "Processing…" : "Pay Now"}
+
+      <button disabled={processing} className="btn-coral w-100 py-3 fs-6 d-flex align-items-center justify-content-center gap-2">
+        <CreditCard size={18} />
+        <span>{processing ? "Confirming Payment..." : "Pay Now"}</span>
       </button>
-      {msg && <p style={{ marginTop: 10 }}>{msg}</p>}
+
+      {msg && (
+        <div className={`mt-3 p-3 rounded-3 small text-center ${msg.includes("Succeeded") || msg.includes("completed") ? "bg-emerald-950 text-emerald-300 border border-emerald-800" : "bg-rose-950 text-rose-300 border border-rose-800"}`}>
+          {msg}
+        </div>
+      )}
     </form>
   );
 }
@@ -122,16 +135,15 @@ export default function Checkout() {
   const [orderId, setOrderId] = useState(initialOrderId);
   const [total, setTotal] = useState(initialTotal);
   const [error, setError] = useState("");
-  const [paymentDone, setPaymentDone] = useState(false); // inline success flag
+  const [paymentDone, setPaymentDone] = useState(false);
 
-  // Fetch Stripe key once
   useEffect(() => {
     fetch(`${API_BASE}/config/stripe-publishable-key/`, {
       credentials: "include",
     })
       .then((r) => r.json())
       .then((d) => setPublishableKey(d.publishableKey))
-      .catch(() => setError("Failed to load payment gateway"));
+      .catch(() => setError("Failed to load payment gateway key"));
   }, []);
 
   const stripePromise = useMemo(() => {
@@ -144,10 +156,8 @@ export default function Checkout() {
         method: "POST",
         credentials: "include",
       });
-
       const data = await resp.json();
       if (!resp.ok) throw new Error(data.error || data.msg || `Status ${resp.status}`);
-
       setOrderId(data.order_id);
       setTotal(data.total_price);
     } catch (e) {
@@ -155,70 +165,109 @@ export default function Checkout() {
     }
   }
 
-  // Called by StripeForm to mark local UI as paid (no redirect)
   function markPaidLocally() {
     setPaymentDone(true);
-    // Optional: you can also clear local cart UI, e.g. call an API to clear cart or refresh cart page
-  }
-
-  // no automatic navigation — show inline success
-  function onSuccessInline(id) {
-    // You may still want to fetch fresh order details here
-    console.log("Paid order:", id);
-    setPaymentDone(true);
-  }
-
-  // UI for success state
-  function SuccessPanel() {
-    return (
-      <div style={{ border: "1px solid #e6e6e6", padding: 16, borderRadius: 8, background: "#f7fff7" }}>
-        <h3 style={{ marginTop: 0 }}>Payment successful 🎉</h3>
-        <p>Order ID: <strong>{orderId}</strong></p>
-        {total && <p>Total paid: <strong>₹{Number(total).toFixed(2)}</strong></p>}
-        <div style={{ marginTop: 12 }}>
-          <button onClick={() => nav("/menu")} style={{ marginRight: 8 }}>Back to Menu</button>
-          <button onClick={() => nav("/orders")} >View Orders</button>
-        </div>
-        <p style={{ marginTop: 12, color: "#555" }}>
-          If you want to see order details, click <em>View Orders</em> (you may need to log in).
-        </p>
-      </div>
-    );
   }
 
   return (
-    <div style={{ padding: 20, maxWidth: 800, margin: "0 auto" }}>
-      <h2>Checkout</h2>
+    <Container className="py-5" style={{ maxWidth: "750px" }}>
+      <div className="text-center mb-4">
+        <div className="badge-glass badge-coral mb-2">
+          <CreditCard size={14} className="text-rose-400" />
+          <span>Secure Checkout</span>
+        </div>
+        <h2 className="display-6 fw-extrabold text-white">Complete Your <span className="text-gradient-coral">Order</span></h2>
+      </div>
 
-      {error && <p style={{ color: "red" }}>{error}</p>}
+      {error && <div className="glass-card p-4 text-center text-danger mb-4">{error}</div>}
 
-      {/* If payment already done, show success panel */}
       {paymentDone ? (
-        <SuccessPanel />
+        <div className="glass-card p-5 text-center">
+          <div className="mx-auto mb-4" style={{
+            width: "80px",
+            height: "80px",
+            borderRadius: "50%",
+            background: "rgba(16, 185, 129, 0.2)",
+            border: "1px solid rgba(16, 185, 129, 0.4)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center"
+          }}>
+            <CheckCircle2 size={44} className="text-emerald-400" />
+          </div>
+
+          <h2 className="fw-extrabold text-white mb-2">Payment Successful! 🎉</h2>
+          <p className="text-muted fs-6 mb-4">Your order has been received by the kitchen and is being prepared with care.</p>
+
+          <div className="glass-card p-4 mb-4 text-start" style={{ background: "rgba(15, 23, 42, 0.7)" }}>
+            <div className="d-flex justify-content-between mb-2">
+              <span className="text-muted">Order ID:</span>
+              <strong className="text-white">{orderId}</strong>
+            </div>
+            <div className="d-flex justify-content-between mb-2">
+              <span className="text-muted">Total Amount Paid:</span>
+              <strong className="text-emerald-400">₹{Number(total).toFixed(2)}</strong>
+            </div>
+            <div className="d-flex justify-content-between">
+              <span className="text-muted">Status:</span>
+              <span className="badge-green">Preparing in Kitchen</span>
+            </div>
+          </div>
+
+          <div className="d-flex flex-wrap gap-3 justify-content-center">
+            <button onClick={() => nav("/orders")} className="btn-coral px-4 py-3 d-inline-flex align-items-center gap-2">
+              <PackageCheck size={18} />
+              <span>Track Live Order</span>
+            </button>
+            <button onClick={() => nav("/menu")} className="btn-glass px-4 py-3 d-inline-flex align-items-center gap-2">
+              <UtensilsCrossed size={18} />
+              <span>Back to Menu</span>
+            </button>
+          </div>
+        </div>
       ) : (
-        <>
+        <div className="glass-card p-4 p-md-5">
           {!orderId ? (
-            <>
-              <p>No order created yet.</p>
-              <button onClick={placeOrder}>Place Order & Pay</button>
-            </>
+            <div className="text-center py-4">
+              <p className="text-muted mb-4">No active order session found.</p>
+              <button onClick={placeOrder} className="btn-coral px-4 py-3">
+                Generate Order & Pay
+              </button>
+            </div>
           ) : (
-            <>
-              <p>
-                Order: <b>{orderId}</b> • Total: ₹{total ?? "—"}
-              </p>
+            <div>
+              <div className="d-flex justify-content-between align-items-center pb-3 border-bottom border-secondary mb-4">
+                <div>
+                  <span className="text-muted small d-block">Order Reference</span>
+                  <strong className="text-white fs-5">{orderId}</strong>
+                </div>
+                <div className="text-end">
+                  <span className="text-muted small d-block">Total Payable</span>
+                  <strong className="fs-4 text-gradient-coral">₹{total ?? "—"}</strong>
+                </div>
+              </div>
+
+              <h5 className="fw-bold text-white mb-3 d-flex align-items-center gap-2">
+                <CreditCard size={20} className="text-rose-400" />
+                <span>Credit / Debit Card Payment</span>
+              </h5>
 
               {!stripePromise ? (
-                <p>Loading Stripe…</p>
+                <div className="text-center text-muted py-4">Loading Stripe Gateway...</div>
               ) : (
                 <Elements stripe={stripePromise}>
-                  <StripeForm orderId={orderId} onSuccess={onSuccessInline} markPaidLocally={markPaidLocally} />
+                  <StripeForm orderId={orderId} onSuccess={() => setPaymentDone(true)} markPaidLocally={markPaidLocally} />
                 </Elements>
               )}
-            </>
+
+              <div className="d-flex align-items-center justify-content-center gap-2 text-muted small mt-4 pt-3 border-top border-secondary">
+                <ShieldCheck size={16} className="text-emerald-400" />
+                <span>Protected by 256-bit SSL Stripe Encryption</span>
+              </div>
+            </div>
           )}
-        </>
+        </div>
       )}
-    </div>
+    </Container>
   );
 }

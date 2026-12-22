@@ -1,206 +1,204 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
+import Container from "react-bootstrap/Container";
+import Row from "react-bootstrap/Row";
+import Col from "react-bootstrap/Col";
+import { PackageCheck, Clock, CheckCircle2, Utensils, Bike, Sparkles, ChevronDown, ChevronUp, AlertCircle } from "lucide-react";
 
 const API_BASE =
-    import.meta.env.VITE_API_BASE?.replace(/\/+$/, "") ||
-    "https://rms-i0wj.onrender.com";
+  import.meta.env.VITE_API_BASE?.replace(/\/+$/, "") ||
+  "https://rms-i0wj.onrender.com";
 
 export default function OrderHistory() {
-    const nav = useNavigate();
-    const [orders, setOrders] = useState([]);
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState("");
-    const [expandedOrder, setExpandedOrder] = useState(null);
+  const nav = useNavigate();
+  const [orders, setOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [expandedOrder, setExpandedOrder] = useState(null);
 
-    async function fetchOrders() {
-        setLoading(true);
-        setError("");
-        try {
-            const res = await fetch(`${API_BASE}/my_orders/`, {
-                method: "GET",
-                credentials: "include",
-            });
-            if (!res.ok) {
-                const err = await res.json().catch(() => ({}));
-                throw new Error(err.error || `Status ${res.status}`);
-            }
-            const data = await res.json();
-            setOrders(Array.isArray(data.orders) ? data.orders : []);
-        } catch (e) {
-            console.error("Order fetch error:", e);
-            setError(e.message || "Failed to load orders");
-        } finally {
-            setLoading(false);
-        }
+  async function fetchOrders() {
+    setLoading(true);
+    setError("");
+    try {
+      const res = await fetch(`${API_BASE}/my_orders/`, {
+        method: "GET",
+        credentials: "include",
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || `Status ${res.status}`);
+      }
+      const data = await res.json();
+      setOrders(Array.isArray(data.orders) ? data.orders : []);
+      if (data.orders?.length > 0) {
+        setExpandedOrder(data.orders[0].OrderId); // expand most recent
+      }
+    } catch (e) {
+      console.error("Order fetch error:", e);
+      setError(e.message || "Failed to load orders");
+    } finally {
+      setLoading(false);
     }
+  }
 
-    useEffect(() => {
-        fetchOrders();
-    }, []);
+  useEffect(() => {
+    fetchOrders();
+  }, []);
 
-    function toggleExpand(orderId) {
-        setExpandedOrder(expandedOrder === orderId ? null : orderId);
-    }
+  function getStepIndex(status) {
+    const s = (status || "").toLowerCase();
+    if (s === "delivered") return 4;
+    if (s === "out for delivery") return 3;
+    if (s === "preparing" || s === "paid") return 2;
+    return 1; // confirmed / placed
+  }
 
-    function getStatusColor(status) {
-        const s = status?.toLowerCase() || "";
-        if (s === "paid") return "#28a745";
-        if (s === "confirmed") return "#007bff";
-        if (s.includes("fail")) return "#dc3545";
-        return "#6c757d";
-    }
-
-    return (
-        <div style={{ padding: 20, maxWidth: 900, margin: "0 auto" }}>
-            <div
-                style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    marginBottom: 20,
-                }}
-            >
-                <h2>📦 My Orders</h2>
-                <button onClick={() => nav("/menu")} style={{ padding: "6px 12px" }}>
-                    ← Back to Menu
-                </button>
-            </div>
-
-            {loading && <p>Loading orders...</p>}
-            {error && <p style={{ color: "red" }}>{error}</p>}
-
-            {!loading && orders.length === 0 && (
-                <div
-                    style={{
-                        textAlign: "center",
-                        padding: 40,
-                        background: "#f8f9fa",
-                        borderRadius: 8,
-                    }}
-                >
-                    <p style={{ fontSize: 18, color: "#666" }}>
-                        You haven't placed any orders yet.
-                    </p>
-                    <button
-                        onClick={() => nav("/menu")}
-                        style={{
-                            marginTop: 16,
-                            padding: "10px 20px",
-                            background: "#007bff",
-                            color: "#fff",
-                            border: "none",
-                            borderRadius: 6,
-                            cursor: "pointer",
-                        }}
-                    >
-                        Browse Menu
-                    </button>
-                </div>
-            )}
-
-            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                {orders.map((order) => {
-                    const isExpanded = expandedOrder === order.OrderId;
-                    return (
-                        <div
-                            key={order.OrderId}
-                            style={{
-                                background: "#fff",
-                                border: "1px solid #e0e0e0",
-                                borderRadius: 8,
-                                overflow: "hidden",
-                                boxShadow: "0 2px 4px rgba(0,0,0,0.05)",
-                            }}
-                        >
-                            {/* Order Header */}
-                            <div
-                                onClick={() => toggleExpand(order.OrderId)}
-                                style={{
-                                    padding: 16,
-                                    cursor: "pointer",
-                                    display: "flex",
-                                    justifyContent: "space-between",
-                                    alignItems: "center",
-                                    background: isExpanded ? "#f8f9fa" : "#fff",
-                                }}
-                            >
-                                <div>
-                                    <div style={{ fontWeight: 600, fontSize: 16 }}>
-                                        Order #{order.OrderId}
-                                    </div>
-                                    <div style={{ fontSize: 13, color: "#666", marginTop: 4 }}>
-                                        {order.OrderedTime}
-                                    </div>
-                                </div>
-                                <div style={{ textAlign: "right" }}>
-                                    <div
-                                        style={{
-                                            padding: "4px 10px",
-                                            borderRadius: 12,
-                                            fontSize: 12,
-                                            fontWeight: 600,
-                                            color: "#fff",
-                                            background: getStatusColor(order.Status),
-                                            display: "inline-block",
-                                        }}
-                                    >
-                                        {order.Status}
-                                    </div>
-                                    <div style={{ fontWeight: 700, marginTop: 6, fontSize: 18 }}>
-                                        ₹{order.TotalPrice}
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Expanded Details */}
-                            {isExpanded && (
-                                <div
-                                    style={{
-                                        padding: 16,
-                                        borderTop: "1px solid #e0e0e0",
-                                        background: "#fafafa",
-                                    }}
-                                >
-                                    <div
-                                        style={{
-                                            fontSize: 13,
-                                            color: "#666",
-                                            marginBottom: 12,
-                                        }}
-                                    >
-                                        Expected Delivery: <strong>{order.ExpectedDelivery}</strong>
-                                    </div>
-
-                                    <div style={{ fontWeight: 600, marginBottom: 8 }}>
-                                        Items Ordered:
-                                    </div>
-                                    <ul style={{ margin: 0, paddingLeft: 20 }}>
-                                        {(order.Items || []).map((item, idx) => (
-                                            <li
-                                                key={idx}
-                                                style={{
-                                                    marginBottom: 8,
-                                                    display: "flex",
-                                                    justifyContent: "space-between",
-                                                    alignItems: "center",
-                                                }}
-                                            >
-                                                <span>
-                                                    {item.DishName}{" "}
-                                                    {item.quantity > 1 && `x${item.quantity}`}
-                                                </span>
-                                                <span style={{ fontWeight: 600 }}>
-                                                    ₹{item.line_total || item.Price}
-                                                </span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            )}
-                        </div>
-                    );
-                })}
-            </div>
+  return (
+    <Container className="py-4" style={{ maxWidth: "900px" }}>
+      <div className="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <div className="badge-glass badge-coral mb-2">
+            <PackageCheck size={14} className="text-rose-400" />
+            <span>Real-Time Order Pipeline</span>
+          </div>
+          <h2 className="display-6 fw-extrabold text-white mb-0">Track Your <span className="text-gradient-coral">Orders</span></h2>
         </div>
-    );
+
+        <Link to="/menu" className="btn-glass text-decoration-none">
+          + Order More Food
+        </Link>
+      </div>
+
+      {error && <div className="glass-card p-4 text-center text-danger mb-4">{error}</div>}
+
+      {loading ? (
+        <div className="glass-card p-5 text-center my-4">
+          <div className="skeleton mx-auto mb-3" style={{ height: "40px", width: "50%" }} />
+          <div className="skeleton mx-auto mb-2" style={{ height: "20px", width: "70%" }} />
+        </div>
+      ) : orders.length === 0 ? (
+        <div className="glass-card p-5 text-center my-4">
+          <PackageCheck size={64} className="text-muted mb-3" />
+          <h4 className="fw-bold text-white mb-2">No Active or Past Orders</h4>
+          <p className="text-muted small mb-4">You haven't placed any food orders yet.</p>
+          <Link to="/menu" className="btn-coral text-decoration-none px-4 py-3 d-inline-flex align-items-center gap-2">
+            <Sparkles size={18} />
+            <span>Browse Gourmet Menu</span>
+          </Link>
+        </div>
+      ) : (
+        <div className="d-flex flex-column gap-4">
+          {orders.map((order) => {
+            const isExpanded = expandedOrder === order.OrderId;
+            const currentStep = getStepIndex(order.Status);
+
+            return (
+              <div key={order.OrderId} className="glass-card overflow-hidden">
+                {/* Header Row */}
+                <div
+                  onClick={() => setExpandedOrder(isExpanded ? null : order.OrderId)}
+                  className="p-4 cursor-pointer d-flex flex-wrap justify-content-between align-items-center gap-3"
+                  style={{ background: isExpanded ? "rgba(255, 255, 255, 0.03)" : "transparent" }}
+                >
+                  <div className="d-flex align-items-center gap-3">
+                    <div style={{
+                      width: "44px",
+                      height: "44px",
+                      borderRadius: "12px",
+                      background: "rgba(244, 63, 94, 0.15)",
+                      border: "1px solid rgba(244, 63, 94, 0.3)",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center"
+                    }}>
+                      <Utensils size={20} className="text-rose-400" />
+                    </div>
+                    <div>
+                      <h5 className="fw-bold text-white mb-0">Order #{order.OrderId}</h5>
+                      <span className="text-muted small">{order.OrderedTime}</span>
+                    </div>
+                  </div>
+
+                  <div className="d-flex align-items-center gap-4">
+                    <div className="text-end">
+                      <span className={order.paid || order.Status === "Paid" ? "badge-green me-2" : "badge-amber me-2"}>
+                        {order.Status}
+                      </span>
+                      <span className="fs-5 fw-extrabold text-white">₹{order.TotalPrice}</span>
+                    </div>
+                    {isExpanded ? <ChevronUp size={20} className="text-muted" /> : <ChevronDown size={20} className="text-muted" />}
+                  </div>
+                </div>
+
+                {/* Expanded Details & Live Tracker Timeline */}
+                {isExpanded && (
+                  <div className="p-4 border-top border-secondary">
+                    {/* Live Progress Bar Timeline */}
+                    <div className="glass-card p-4 mb-4" style={{ background: "rgba(15, 23, 42, 0.6)" }}>
+                      <div className="d-flex align-items-center justify-content-between mb-4">
+                        <span className="fw-bold text-white d-flex align-items-center gap-2">
+                          <Clock size={16} className="text-rose-400" />
+                          <span>Estimated Arrival: <strong className="text-gradient-coral">{order.ExpectedDelivery}</strong></span>
+                        </span>
+                        <span className="pulse-dot" title="Live System Tracking" />
+                      </div>
+
+                      {/* 4-Step Tracker Visual */}
+                      <Row className="text-center position-relative g-2">
+                        <Col xs={3}>
+                          <div className={`mx-auto mb-2 rounded-circle d-flex align-items-center justify-content-center ${currentStep >= 1 ? "bg-rose-500 text-white" : "bg-secondary text-muted"}`} style={{ width: "36px", height: "36px" }}>
+                            <CheckCircle2 size={18} />
+                          </div>
+                          <span className="text-white small fw-bold d-block">Order Confirmed</span>
+                        </Col>
+
+                        <Col xs={3}>
+                          <div className={`mx-auto mb-2 rounded-circle d-flex align-items-center justify-content-center ${currentStep >= 2 ? "bg-rose-500 text-white" : "bg-secondary text-muted"}`} style={{ width: "36px", height: "36px" }}>
+                            <Utensils size={18} />
+                          </div>
+                          <span className="text-white small fw-bold d-block">Cooking in Kitchen</span>
+                        </Col>
+
+                        <Col xs={3}>
+                          <div className={`mx-auto mb-2 rounded-circle d-flex align-items-center justify-content-center ${currentStep >= 3 ? "bg-rose-500 text-white" : "bg-secondary text-muted"}`} style={{ width: "36px", height: "36px" }}>
+                            <Bike size={18} />
+                          </div>
+                          <span className="text-white small fw-bold d-block">Out for Delivery</span>
+                        </Col>
+
+                        <Col xs={3}>
+                          <div className={`mx-auto mb-2 rounded-circle d-flex align-items-center justify-content-center ${currentStep >= 4 ? "bg-emerald-500 text-white" : "bg-secondary text-muted"}`} style={{ width: "36px", height: "36px" }}>
+                            <PackageCheck size={18} />
+                          </div>
+                          <span className="text-white small fw-bold d-block">Delivered</span>
+                        </Col>
+                      </Row>
+                    </div>
+
+                    {/* Ordered Dish Items List */}
+                    <h6 className="fw-bold text-white mb-3">Ordered Items ({order.Items?.length || 0}):</h6>
+                    <div className="d-flex flex-column gap-2 mb-3">
+                      {(order.Items || []).map((item, idx) => (
+                        <div key={idx} className="d-flex justify-content-between align-items-center p-2 rounded-3" style={{ background: "rgba(255, 255, 255, 0.03)" }}>
+                          <span className="text-white small">
+                            {item.DishName} {item.quantity > 1 && <span className="text-rose-400 font-bold">× {item.quantity}</span>}
+                          </span>
+                          <span className="fw-semibold text-muted small">₹{item.line_total || item.Price}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="pt-3 border-top border-secondary d-flex justify-content-between align-items-center text-muted small">
+                      <span>Payment Method: <strong>Stripe Encrypted</strong></span>
+                      <span className="text-emerald-400">Paid: ₹{order.TotalPrice}</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </Container>
+  );
 }

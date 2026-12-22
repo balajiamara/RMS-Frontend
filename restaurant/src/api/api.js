@@ -118,8 +118,8 @@
 
 const API_BASE =
   import.meta.env.VITE_API_BASE?.replace(/\/+$/, "") ||
-  "https://rms-i0wj.onrender.com";
-  // "http://127.0.0.1:8000"
+  // "https://rms-i0wj.onrender.com";
+  "http://127.0.0.1:8000";
 
 // Normalize URL
 function buildUrl(path) {

@@ -1,0 +1,143 @@
+/* ===== PUBLIC NAVBAR ===== */
+.navbar-public {
+  position: relative;
+  background-color: #0b0f19;
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-position: left center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  z-index: 1000;
+}
+
+/* Subtle dark transparent overlay for readability */
+.navbar-public::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.navbar-public > .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Keep brand & nav links clearly readable over the background */
+.navbar-public .navbar-brand-sub {
+  font-size: 0.7rem;
+  color: #f1f5f9;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+
+.navbar-public .navbar-public-link {
+  color: #ffffff !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.navbar-public .navbar-public-link:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+/* Highlighted Login button */
+.navbar-public .navbar-public-btn-login {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  color: #ffffff !important;
+  padding: 8px 22px !important;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.navbar-public .navbar-public-btn-login:hover,
+.navbar-public .navbar-public-btn-login:focus {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.75);
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* Highlighted Sign Up button */
+.navbar-public .navbar-public-btn-signup {
+  background: rgba(244, 63, 94, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  color: #ffffff !important;
+  font-weight: 600;
+  padding: 8px 24px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(244, 63, 94, 0.35);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.navbar-public .navbar-public-btn-signup:hover,
+.navbar-public .navbar-public-btn-signup:focus {
+  background: rgba(244, 63, 94, 0.96);
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(244, 63, 94, 0.5);
+}
+
+/* Responsive toggler */
+.navbar-public .navbar-public-toggler {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.navbar-public .navbar-public-toggler .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 991.98px) {
+  .navbar-public .navbar-collapse {
+    margin-top: 12px;
+    padding: 16px;
+    border-radius: 16px;
+    background: rgba(11, 15, 25, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .navbar-public .navbar-nav {
+    align-items: stretch !important;
+    gap: 10px !important;
+    margin-top: 0 !important;
+  }
+
+  .navbar-public .navbar-public-link {
+    text-align: center;
+  }
+
+  .navbar-public .navbar-public-btn-login,
+  .navbar-public .navbar-public-btn-signup {
+    width: 100%;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .navbar-public {
+    padding-top: 0.65rem !important;
+    padding-bottom: 0.65rem !important;
+  }
+
+  .navbar-public .navbar-brand {
+    gap: 0.65rem !important;
+  }
+}
