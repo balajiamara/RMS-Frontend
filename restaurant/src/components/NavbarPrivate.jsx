@@ -56,33 +56,33 @@ export default function NavbarPrivate() {
         </Navbar.Brand>
 
         {/* Mobile Toggle */}
-        <Navbar.Toggle aria-controls="private-navbar-nav" className="border-0 text-white" style={{ background: "rgba(255, 255, 255, 0.1)" }} />
+        <Navbar.Toggle aria-controls="private-navbar-nav" className="border-0 navbar-toggler-dark" style={{ background: "rgba(255, 255, 255, 0.12)" }} />
 
         <Navbar.Collapse id="private-navbar-nav">
           <Nav className="ms-auto align-items-lg-center gap-2 mt-3 mt-lg-0">
             
-            <Nav.Link as={NavLink} to="/menu" className="text-white-50 px-3 fw-medium" style={({ isActive }) => ({ color: isActive ? "#f43f5e" : "#94a3b8" })}>
+            <Nav.Link as={NavLink} to="/menu" className="px-3 fw-medium" style={({ isActive }) => ({ color: isActive ? "#fb7185" : "#e2e8f0" })}>
               🍕 Menu
             </Nav.Link>
 
-            <Nav.Link as={NavLink} to="/ask-ai" className="text-white-50 px-3 fw-medium" style={({ isActive }) => ({ color: isActive ? "#a855f7" : "#94a3b8" })}>
+            <Nav.Link as={NavLink} to="/ask-ai" className="px-3 fw-medium" style={({ isActive }) => ({ color: isActive ? "#c084fc" : "#e2e8f0" })}>
               ✨ Chef AI
             </Nav.Link>
 
-            <Nav.Link as={NavLink} to="/reserve-table" className="text-white-50 px-3 fw-medium" style={({ isActive }) => ({ color: isActive ? "#f59e0b" : "#94a3b8" })}>
+            <Nav.Link as={NavLink} to="/reserve-table" className="px-3 fw-medium" style={({ isActive }) => ({ color: isActive ? "#fbbf24" : "#e2e8f0" })}>
               🪑 Reserve Table
             </Nav.Link>
 
-            <Nav.Link as={NavLink} to="/orders" className="text-white-50 px-3 fw-medium" style={({ isActive }) => ({ color: isActive ? "#10b981" : "#94a3b8" })}>
+            <Nav.Link as={NavLink} to="/orders" className="px-3 fw-medium" style={({ isActive }) => ({ color: isActive ? "#34d399" : "#e2e8f0" })}>
               📦 Track Orders
             </Nav.Link>
 
             {isAdmin && (
               <>
-                <Nav.Link as={NavLink} to="/admin-analytics" className="text-white-50 px-3 fw-medium" style={({ isActive }) => ({ color: isActive ? "#6366f1" : "#94a3b8" })}>
+                <Nav.Link as={NavLink} to="/admin-analytics" className="px-3 fw-medium" style={({ isActive }) => ({ color: isActive ? "#818cf8" : "#e2e8f0" })}>
                   📊 Analytics
                 </Nav.Link>
-                <Nav.Link as={NavLink} to="/manage_users" className="text-white-50 px-3 fw-medium" style={({ isActive }) => ({ color: isActive ? "#38bdf8" : "#94a3b8" })}>
+                <Nav.Link as={NavLink} to="/manage_users" className="px-3 fw-medium" style={({ isActive }) => ({ color: isActive ? "#38bdf8" : "#e2e8f0" })}>
                   👥 Users
                 </Nav.Link>
               </>
@@ -105,7 +105,7 @@ export default function NavbarPrivate() {
                     background: "linear-gradient(135deg, #6366f1 0%, #a855f7 100%)",
                     display: "flex",
                     alignItems: "center",
-                    justifyContent: "content",
+                    justifyContent: "center",
                     fontSize: "0.85rem",
                     fontWeight: "bold",
                     color: "#fff",
@@ -118,29 +118,33 @@ export default function NavbarPrivate() {
               }
               id="user-nav-dropdown"
               align="end"
-              className="ms-lg-2"
+              className="ms-lg-2 nav-dropdown-dark"
             >
               <div style={{
-                background: "rgba(15, 23, 42, 0.95)",
+                background: "rgba(15, 23, 42, 0.96)",
                 backdropFilter: "blur(16px)",
-                border: "1px solid rgba(255, 255, 255, 0.12)",
+                WebkitBackdropFilter: "blur(16px)",
+                border: "1px solid rgba(255, 255, 255, 0.14)",
                 borderRadius: "16px",
                 padding: "8px",
-                minWidth: "200px"
+                minWidth: "210px",
+                boxShadow: "0 16px 36px rgba(0, 0, 0, 0.55)"
               }}>
                 <div className="px-3 py-2 border-bottom border-secondary mb-2">
                   <div className="fw-bold text-white fs-6">{user?.username}</div>
-                  <div className="text-muted small" style={{ fontSize: "0.75rem" }}>{user?.email}</div>
-                  <span className="badge-coral mt-1" style={{ fontSize: "0.65rem" }}>{user?.role || "User"}</span>
+                  {user?.email && (
+                    <div className="text-muted small" style={{ fontSize: "0.75rem" }}>{user.email}</div>
+                  )}
+                  <span className="badge-coral mt-1 d-inline-block rounded-pill px-2 py-1" style={{ fontSize: "0.65rem" }}>{user?.role || "User"}</span>
                 </div>
 
                 {isAdmin && (
-                  <NavDropdown.Item as={Link} to="/add_item" className="text-white-50 hover-white py-2 px-3 rounded">
+                  <NavDropdown.Item as={Link} to="/add_item" className="hover-white py-2 px-3 rounded">
                     ➕ Add Dish
                   </NavDropdown.Item>
                 )}
 
-                <NavDropdown.Item onClick={handleLogout} className="text-danger py-2 px-3 rounded fw-medium">
+                <NavDropdown.Item onClick={handleLogout} className="text-rose-400 py-2 px-3 rounded fw-medium">
                   🚪 Logout
                 </NavDropdown.Item>
               </div>

@@ -205,81 +205,72 @@ const updateUser = (id) => {
 
 
   return (
-    <div>
-      <h1>All Users</h1>
+    <div className="container py-4" style={{ maxWidth: 1050 }}>
+      <div className="mb-4">
+        <div className="badge-glass badge-indigo mb-2">Admin Management</div>
+        <h1 className="display-6 fw-extrabold text-white mb-0">
+          All <span className="text-gradient-coral">Users</span>
+        </h1>
+      </div>
 
-      <table border="1">
-        <thead>
-          <tr>
-            <th>Userid</th>
-            <th>Username</th>
-            <th>Email</th>
-            <th>Role</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
+      <div className="glass-card overflow-hidden">
+        <div className="table-responsive">
+          <table className="table table-glass">
+            <thead>
+              <tr>
+                <th>User ID</th>
+                <th>Username</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th className="text-end">Actions</th>
+              </tr>
+            </thead>
 
-        <tbody>
-          {users.map(u => (
-            <tr key={u.Userid}>
-              <td>{u.Userid}</td>
-              <td>{u.Username}</td>
-              <td>{u.Email}</td>
-              <td>{u.Role}</td>
+            <tbody>
+              {users.map(u => (
+                <tr key={u.Userid}>
+                  <td className="text-muted fw-semibold">{u.Userid}</td>
+                  <td className="text-white fw-semibold">{u.Username}</td>
+                  <td className="text-muted">{u.Email}</td>
+                  <td>
+                    <span className={u.Role?.toLowerCase() === "admin" ? "badge-glass badge-coral" : "badge-glass badge-green"}>
+                      {u.Role}
+                    </span>
+                  </td>
 
-              <td>
-                {/* 🟢 Green Update */}
-                <button
-                  style={{
-                    background: "green",
-                    color: "white",
-                    padding: "6px 10px",
-                    marginRight: "6px",
-                    border: "none",
-                    borderRadius: "4px",
-                    cursor: "pointer",
-                  }}
-                  onClick={() => updateUser(u.Userid)}
-                >
-                  Update
-                </button>
+                  <td className="text-end">
+                    <div className="d-inline-flex flex-wrap gap-2 justify-content-end">
+                      <button
+                        className="btn-glass py-1 px-3 text-emerald-400"
+                        style={{ fontSize: "0.82rem" }}
+                        onClick={() => updateUser(u.Userid)}
+                      >
+                        Update
+                      </button>
 
-                {/* 🔵 Blue Promote */}
-                <button
-                  style={{
-                    background: "blue",
-                    color: "white",
-                    padding: "6px 10px",
-                    marginRight: "6px",
-                    border: "none",
-                    borderRadius: "4px",
-                    cursor: "pointer",
-                  }}
-                  onClick={() => promoteUser(u.Userid)}
-                >
-                  Promote
-                </button>
+                      <button
+                        className="btn-glass py-1 px-3 text-indigo-400"
+                        style={{ fontSize: "0.82rem" }}
+                        onClick={() => promoteUser(u.Userid)}
+                      >
+                        Promote
+                      </button>
 
-                {/* 🔴 Red Delete */}
-                <button
-                  style={{
-                    background: "red",
-                    color: "white",
-                    padding: "6px 10px",
-                    border: "none",
-                    borderRadius: "4px",
-                    cursor: "pointer",
-                  }}
-                  onClick={() => deleteUser(u.Userid)}
-                >
-                  Delete
-                </button>
-              </td>
-
-            </tr>
-          ))}
-        </tbody>
-      </table>
+                      <button
+                        className="btn-glass py-1 px-3 text-rose-400"
+                        style={{ fontSize: "0.82rem" }}
+                        onClick={() => deleteUser(u.Userid)}
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   );
 }

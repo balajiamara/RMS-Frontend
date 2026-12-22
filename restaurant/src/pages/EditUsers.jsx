@@ -65,72 +65,58 @@ export default function EditUser() {
       });
   };
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <div className="container py-5 text-center text-muted">Loading...</div>;
 
   return (
-    <div style={{ padding: 20 }}>
-      <h1>Edit My Details</h1>
+    <div className="container py-5" style={{ maxWidth: 480 }}>
+      <div className="glass-card p-4 p-md-5">
+        <div className="badge-glass badge-coral mb-2">Profile</div>
+        <h1 className="fw-extrabold text-white mb-4" style={{ fontSize: "1.8rem" }}>
+          Edit My <span className="text-gradient-coral">Details</span>
+        </h1>
 
-      <form
-        onSubmit={handleSubmit}
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: 12,
-          width: 300,
-        }}
-      >
-        <label>
-          Username:
-          <input
-            type="text"
-            name="Username"
-            value={form.Username}
-            onChange={handleChange}
-            required
-          />
-        </label>
+        <form onSubmit={handleSubmit} className="d-flex flex-column gap-3">
+          <label className="text-muted small fw-semibold d-flex flex-column gap-2">
+            Username
+            <input
+              type="text"
+              name="Username"
+              value={form.Username}
+              onChange={handleChange}
+              className="glass-input w-100"
+              required
+            />
+          </label>
 
-        <label>
-          Email:
-          <input
-            type="email"
-            name="Email"
-            value={form.Email}
-            onChange={handleChange}
-            required
-          />
-        </label>
+          <label className="text-muted small fw-semibold d-flex flex-column gap-2">
+            Email
+            <input
+              type="email"
+              name="Email"
+              value={form.Email}
+              onChange={handleChange}
+              className="glass-input w-100"
+              required
+            />
+          </label>
 
-        <button
-          type="submit"
-          style={{
-            background: "green",
-            padding: "8px 12px",
-            color: "white",
-            border: "none",
-            borderRadius: 4,
-            cursor: "pointer",
-          }}
-        >
-          Save Changes
-        </button>
-
-        <button
-          type="button"
-          onClick={() => nav("/home")}
-          style={{
-            background: "gray",
-            padding: "8px 12px",
-            color: "white",
-            border: "none",
-            borderRadius: 4,
-            cursor: "pointer",
-          }}
-        >
-          Cancel
-        </button>
-      </form>
+          <div className="d-flex gap-3 mt-2">
+            <button
+              type="button"
+              onClick={() => nav("/home")}
+              className="btn-glass flex-grow-1"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="btn-coral flex-grow-1"
+            >
+              Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }

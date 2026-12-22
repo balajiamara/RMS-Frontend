@@ -94,52 +94,48 @@ export default function Home() {
 
   return (
     <section
-    className="plate-bg"
-    style={{ backgroundImage: `url(${plate})` }}
+      className="plate-bg"
+      style={{ backgroundImage: `url(${plate})` }}
     >
-    <div style={{ padding: 20 }}>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: 20,
-        }}
-      >
       {/* Overlay */}
       <div className="overlay"></div>
 
       {/* Content */}
-      <div className="content" style={{ padding: 20 }}>    
-        <div>
-          <h1>Welcome {user?.username}</h1>
-          <p>Role: {user?.role}</p>
+      <div className="content container" style={{ maxWidth: 760 }}>
+        <div className="glass-card p-4 p-md-5 text-center">
+          <div className="badge-glass badge-coral mb-3">
+            <span>{isAdmin ? "Admin Portal" : "Welcome Back"}</span>
+          </div>
+          <h1 className="display-5 fw-extrabold text-white mb-2">
+            Welcome, <span className="text-gradient-coral">{user?.username}</span>
+          </h1>
+          <p className="text-muted fs-6 mb-4 text-capitalize">
+            Role: <strong className="text-white">{user?.role}</strong>
+          </p>
+
+          <div className="d-flex flex-wrap justify-content-center gap-3">
+            {isAdmin ? (
+              <>
+                <button className="btn-glass px-4 py-3" onClick={() => nav("/manage_users")}>
+                  View Users
+                </button>
+                <button className="btn-coral px-4 py-3" onClick={() => nav("/menu")}>
+                  View Menu
+                </button>
+              </>
+            ) : (
+              <>
+                <button className="btn-glass px-4 py-3" onClick={() => nav(`/editusers/${user.userid}`)}>
+                  Update My Details
+                </button>
+                <button className="btn-coral px-4 py-3" onClick={() => nav("/menu")}>
+                  View Menu
+                </button>
+              </>
+            )}
+          </div>
         </div>
       </div>
-
-      <div style={{ display: "flex", gap: 12 }}>
-        {isAdmin ? (
-          <>
-            <button onClick={() => nav("/manage_users")}>
-              View Users
-            </button>
-            <button onClick={() => nav("/menu")}>
-              View Menu
-            </button>
-          </>
-        ) : (
-          <>
-            <button onClick={() => nav(`/editusers/${user.userid}`)}>
-              Update My Details
-            </button>
-            <button onClick={() => nav("/menu")}>
-              View Menu
-            </button>
-          </>
-        )}
-      </div>
-      </div>  
-    </div>
     </section>
   );
 }

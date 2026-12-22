@@ -242,7 +242,7 @@ export default function MenuPage() {
             <button
               key={cat.value}
               onClick={() => setCategory(cat.value)}
-              className={`btn-glass py-2 px-3 text-nowrap ${category === cat.value ? "btn-coral" : "text-muted"}`}
+              className={`btn-glass py-2 px-3 text-nowrap ${category === cat.value ? "btn-coral text-white" : "text-muted"}`}
               style={{ fontSize: "0.85rem", borderRadius: "20px" }}
             >
               {cat.label}

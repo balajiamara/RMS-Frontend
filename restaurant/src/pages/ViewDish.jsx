@@ -45,51 +45,43 @@ export default function ViewDish() {
     load();
   }, [id]);
 
-  if (loading) return <div style={{ padding: 20 }}>Loading...</div>;
-  if (msg) return <div style={{ padding: 20, color: "red" }}>{msg}</div>;
-  if (!dish) return <div>No dish found</div>;
+  if (loading) return <div className="container py-5 text-center text-muted">Loading...</div>;
+  if (msg) return <div className="container py-5 text-center text-rose-400">{msg}</div>;
+  if (!dish) return <div className="container py-5 text-center text-muted">No dish found</div>;
 
   return (
-    <div style={{ maxWidth: 700, margin: "40px auto", padding: 20 }}>
-      <button onClick={() => nav("/menu")} style={{ marginBottom: 20 }}>
+    <div className="container py-4" style={{ maxWidth: 740 }}>
+      <button onClick={() => nav("/menu")} className="btn-glass mb-4 d-inline-flex align-items-center gap-2">
         ⬅ Back to Menu
       </button>
 
-      <div
-        style={{
-          border: "1px solid #ddd",
-          borderRadius: 10,
-          padding: 20,
-          background: "#fff",
-          boxShadow: "0 4px 10px rgba(0,0,0,0.1)",
-        }}
-      >
+      <div className="glass-card p-4 p-md-5 overflow-hidden">
         <img
           src={dish.Image || "https://via.placeholder.com/500x300"}
           alt={dish.DishName}
+          className="w-100 rounded-4 mb-4"
           style={{
-            width: "100%",
-            height: "320px",
+            maxHeight: "340px",
             objectFit: "cover",
-            borderRadius: 8,
-            marginBottom: 20,
           }}
         />
 
-        <h2>{dish.DishName}</h2>
+        <div className="d-flex flex-wrap gap-2 mb-3">
+          {dish.Category && <span className="badge-glass badge-coral">{dish.Category}</span>}
+          <span className="badge-glass">ID: {dish.DishId}</span>
+        </div>
 
-        <p><strong>Dish ID:</strong> {dish.DishId}</p>
+        <h2 className="fw-extrabold text-white mb-3">{dish.DishName}</h2>
 
-        <p><strong>Category:</strong> {dish.Category}</p>
-
-        <p>
-          <strong>Ingredients:</strong><br /> 
+        <h6 className="fw-bold text-white mb-2">Ingredients</h6>
+        <p className="text-muted mb-4" style={{ lineHeight: 1.7 }}>
           {dish.Ingredients}
         </p>
 
-        <p style={{ fontSize: 20, fontWeight: "bold", marginTop: 20 }}>
-          ₹{dish.Price}
-        </p>
+        <div className="pt-3 border-top border-secondary d-flex justify-content-between align-items-center">
+          <span className="text-muted small">Price</span>
+          <span className="fs-3 fw-extrabold text-gradient-coral">₹{dish.Price}</span>
+        </div>
       </div>
     </div>
   );

@@ -32,8 +32,12 @@
 
 * {
   box-sizing: border-box;
+}
+
+html, body {
   margin: 0;
   padding: 0;
+  min-height: 100%;
 }
 
 body {
@@ -47,6 +51,112 @@ body {
     radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
     radial-gradient(at 50% 100%, rgba(245, 158, 11, 0.08) 0px, transparent 50%);
   background-attachment: fixed;
+}
+
+/* ===== DARK THEME CONTRAST & BOOTSTRAP OVERRIDES ===== */
+.text-muted {
+  color: #b0becf !important;
+}
+
+.text-white-50 {
+  color: rgba(241, 245, 249, 0.82) !important;
+}
+
+.border-secondary {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.fw-extrabold {
+  font-weight: 800 !important;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* Missing Tailwind-style accent helpers used across components */
+.text-rose-300 { color: #fda4af !important; }
+.text-rose-400 { color: #fb7185 !important; }
+.text-purple-300 { color: #d8b4fe !important; }
+.text-purple-400 { color: #c084fc !important; }
+.text-emerald-300 { color: #6ee7b7 !important; }
+.text-emerald-400 { color: #34d399 !important; }
+.text-indigo-400 { color: #818cf8 !important; }
+
+.bg-rose-500 { background-color: #f43f5e !important; }
+.bg-rose-950 { background-color: rgba(76, 5, 25, 0.72) !important; }
+.bg-emerald-500 { background-color: #10b981 !important; }
+.bg-emerald-950 { background-color: rgba(2, 44, 34, 0.72) !important; }
+
+.border-rose-400 { border-color: #fb7185 !important; }
+.border-rose-500 { border-color: #f43f5e !important; }
+.border-rose-800 { border-color: rgba(244, 63, 94, 0.45) !important; }
+.border-emerald-800 { border-color: rgba(16, 185, 129, 0.45) !important; }
+
+/* Ensure active coral buttons always keep white readable text */
+.btn-coral,
+.btn-glass.btn-coral {
+  color: #ffffff !important;
+}
+
+/* Dark themed NavDropdown menu (removes default white Bootstrap box) */
+.nav-dropdown-dark .dropdown-menu {
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-top: 8px;
+  box-shadow: none;
+}
+
+.nav-dropdown-dark .dropdown-item {
+  color: #e2e8f0;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-dropdown-dark .dropdown-item:hover,
+.nav-dropdown-dark .dropdown-item:focus {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.nav-dropdown-dark .dropdown-toggle::after {
+  color: #e2e8f0;
+  vertical-align: middle;
+}
+
+.hover-white:hover {
+  color: #ffffff !important;
+}
+
+.navbar-toggler-dark .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* Responsive table styling */
+.table-glass {
+  color: #f1f5f9;
+  margin-bottom: 0;
+}
+
+.table-glass > :not(caption) > * > * {
+  background-color: transparent;
+  color: #e2e8f0;
+  border-color: rgba(255, 255, 255, 0.1);
+  padding: 14px 16px;
+  vertical-align: middle;
+}
+
+.table-glass thead th {
+  color: #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.table-glass tbody tr:hover > * {
+  background-color: rgba(255, 255, 255, 0.04);
 }
 
 /* Scrollbar customization */
@@ -166,6 +276,12 @@ h1, h2, h3, h4, h5, h6 {
   color: #6ee7b7;
 }
 
+.badge-indigo {
+  background: rgba(99, 102, 241, 0.18);
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  color: #c7d2fe;
+}
+
 .badge-amber {
   background: rgba(245, 158, 11, 0.15);
   border: 1px solid rgba(245, 158, 11, 0.3);
@@ -211,34 +327,51 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* Custom Modal Override for React Bootstrap */
+.glass-modal .modal-content,
 .modal-content.glass-modal {
-  background: rgba(15, 23, 42, 0.95) !important;
+  background: rgba(15, 23, 42, 0.96) !important;
   backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
   border: 1px solid var(--border-glass-bright) !important;
   color: var(--text-main) !important;
   border-radius: 24px !important;
 }
 
-.modal-header, .modal-footer {
+.glass-modal .modal-header,
+.glass-modal .modal-footer,
+.modal-header,
+.modal-footer {
   border-color: var(--border-glass) !important;
 }
 
 /* Custom Form Controls */
 .glass-input {
-  background: rgba(15, 23, 42, 0.6) !important;
-  border: 1px solid var(--border-glass) !important;
-  color: #fff !important;
+  background: rgba(15, 23, 42, 0.78) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #f8fafc !important;
   border-radius: 12px !important;
   padding: 12px 16px !important;
   transition: all 0.2s ease !important;
 }
 
 .glass-input:focus {
-  background: rgba(15, 23, 42, 0.8) !important;
+  background: rgba(15, 23, 42, 0.92) !important;
   border-color: var(--primary-coral) !important;
-  box-shadow: 0 0 15px rgba(244, 63, 94, 0.2) !important;
+  box-shadow: 0 0 15px rgba(244, 63, 94, 0.25) !important;
+  outline: none !important;
 }
 
 .glass-input::placeholder {
-  color: #64748b !important;
+  color: #94a3b8 !important;
+}
+
+select.glass-input option {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+.glass-input::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.85;
+  cursor: pointer;
 }

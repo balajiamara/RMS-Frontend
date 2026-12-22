@@ -163,7 +163,7 @@ export default function AskAI() {
             <button
               key={chip.value}
               onClick={() => handleAskAI(chip.value)}
-              className={`btn-glass py-2 px-3 ${mood === chip.value ? "btn-coral border-rose-400" : "text-white-50"}`}
+              className={`btn-glass py-2 px-3 ${mood === chip.value ? "btn-coral border-rose-400 text-white" : "text-white-50"}`}
               style={{ fontSize: "0.88rem", borderRadius: "20px" }}
             >
               {chip.label}
