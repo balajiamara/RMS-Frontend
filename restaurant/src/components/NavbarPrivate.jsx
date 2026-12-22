@@ -20,99 +20,121 @@ export default function NavbarPrivate() {
 
   const isAdmin = user?.role?.toLowerCase() === "admin";
 
+  const linkStyle = ({ isActive }) => ({
+    color: isActive ? "#c9a25e" : "#c4bbb0",
+  });
+
   return (
-    <Navbar expand="lg" className="py-3 sticky-top" style={{
-      background: "rgba(11, 15, 25, 0.88)",
-      backdropFilter: "blur(18px)",
-      WebkitBackdropFilter: "blur(18px)",
-      borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
-      zIndex: 1000
-    }}>
+    <Navbar
+      expand="lg"
+      className="py-3 sticky-top"
+      style={{
+        backgroundColor: "#141210",
+        borderBottom: "1px solid rgba(235, 226, 211, 0.14)",
+        zIndex: 1000,
+      }}
+    >
       <Container>
         {/* Left Brand */}
         <Navbar.Brand as={Link} to="/home" className="d-flex align-items-center gap-3">
-          <div style={{
-            background: "linear-gradient(135deg, #f43f5e 0%, #fb923c 100%)",
-            padding: "2px",
-            borderRadius: "14px",
-            boxShadow: "0 0 20px rgba(244, 63, 94, 0.4)"
-          }}>
+          <div
+            style={{
+              border: "1px solid rgba(201, 162, 94, 0.45)",
+              padding: "2px",
+              borderRadius: "3px",
+            }}
+          >
             <img
               src={logo}
               alt="Thindaam Logo"
-              width="42"
-              height="36"
-              style={{ borderRadius: "12px", objectFit: "cover" }}
+              width="38"
+              height="34"
+              style={{ borderRadius: "2px", objectFit: "cover", display: "block" }}
             />
           </div>
-          <div className="d-flex flex-column">
-            <span className="fw-extrabold fs-4 text-gradient-coral" style={{ letterSpacing: "-0.5px" }}>
+          <div className="d-flex flex-column" style={{ lineHeight: 1.05 }}>
+            <span
+              className="font-display"
+              style={{ fontSize: "1.6rem", fontWeight: 600, color: "#f5f0e8", letterSpacing: "0.02em" }}
+            >
               Thindaam
             </span>
-            <span style={{ fontSize: "0.68rem", color: "#94a3b8", letterSpacing: "1px" }} className="text-uppercase fw-semibold">
-              {isAdmin ? "Admin Portal" : "Gourmet Dining"}
+            <span
+              className="text-uppercase"
+              style={{ fontSize: "0.6rem", color: "#9a9186", letterSpacing: "0.2em" }}
+            >
+              {isAdmin ? "Management" : "Fine Dining"}
             </span>
           </div>
         </Navbar.Brand>
 
         {/* Mobile Toggle */}
-        <Navbar.Toggle aria-controls="private-navbar-nav" className="border-0 navbar-toggler-dark" style={{ background: "rgba(255, 255, 255, 0.12)" }} />
+        <Navbar.Toggle
+          aria-controls="private-navbar-nav"
+          className="border-0 navbar-toggler-dark"
+          style={{ background: "rgba(245, 240, 232, 0.08)", borderRadius: "2px" }}
+        />
 
         <Navbar.Collapse id="private-navbar-nav">
-          <Nav className="ms-auto align-items-lg-center gap-2 mt-3 mt-lg-0">
-            
-            <Nav.Link as={NavLink} to="/menu" className="px-3 fw-medium" style={({ isActive }) => ({ color: isActive ? "#fb7185" : "#e2e8f0" })}>
-              🍕 Menu
+          <Nav className="ms-auto align-items-lg-center gap-1 mt-3 mt-lg-0">
+            <Nav.Link as={NavLink} to="/menu" className="nav-link-editorial" style={linkStyle}>
+              Menu
             </Nav.Link>
 
-            <Nav.Link as={NavLink} to="/ask-ai" className="px-3 fw-medium" style={({ isActive }) => ({ color: isActive ? "#c084fc" : "#e2e8f0" })}>
-              ✨ Chef AI
+            <Nav.Link as={NavLink} to="/ask-ai" className="nav-link-editorial" style={linkStyle}>
+              Chef&apos;s Picks
             </Nav.Link>
 
-            <Nav.Link as={NavLink} to="/reserve-table" className="px-3 fw-medium" style={({ isActive }) => ({ color: isActive ? "#fbbf24" : "#e2e8f0" })}>
-              🪑 Reserve Table
+            <Nav.Link as={NavLink} to="/reserve-table" className="nav-link-editorial" style={linkStyle}>
+              Reservations
             </Nav.Link>
 
-            <Nav.Link as={NavLink} to="/orders" className="px-3 fw-medium" style={({ isActive }) => ({ color: isActive ? "#34d399" : "#e2e8f0" })}>
-              📦 Track Orders
+            <Nav.Link as={NavLink} to="/orders" className="nav-link-editorial" style={linkStyle}>
+              Orders
             </Nav.Link>
 
             {isAdmin && (
               <>
-                <Nav.Link as={NavLink} to="/admin-analytics" className="px-3 fw-medium" style={({ isActive }) => ({ color: isActive ? "#818cf8" : "#e2e8f0" })}>
-                  📊 Analytics
+                <Nav.Link as={NavLink} to="/admin-analytics" className="nav-link-editorial" style={linkStyle}>
+                  Analytics
                 </Nav.Link>
-                <Nav.Link as={NavLink} to="/manage_users" className="px-3 fw-medium" style={({ isActive }) => ({ color: isActive ? "#38bdf8" : "#e2e8f0" })}>
-                  👥 Users
+                <Nav.Link as={NavLink} to="/manage_users" className="nav-link-editorial" style={linkStyle}>
+                  Users
                 </Nav.Link>
               </>
             )}
 
-            <Nav.Link as={NavLink} to="/cart" className="px-3">
-              <span className="btn-glass py-2 px-3 d-inline-flex align-items-center gap-2" style={{ borderRadius: "20px" }}>
-                🛒 Cart
+            <Nav.Link as={NavLink} to="/cart" className="ms-lg-2 px-0 px-lg-2">
+              <span
+                className="btn-glass py-2 px-3 d-inline-block"
+                style={{ fontSize: "0.72rem", letterSpacing: "0.12em" }}
+              >
+                Cart
               </span>
             </Nav.Link>
 
-            {/* Profile Dropdown */}
+            {/* Account Dropdown */}
             <NavDropdown
               title={
-                <span className="d-inline-flex align-items-center gap-2 text-white fw-semibold">
-                  <div style={{
-                    width: "34px",
-                    height: "34px",
-                    borderRadius: "50%",
-                    background: "linear-gradient(135deg, #6366f1 0%, #a855f7 100%)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: "0.85rem",
-                    fontWeight: "bold",
-                    color: "#fff",
-                    boxShadow: "0 0 10px rgba(99, 102, 241, 0.4)"
-                  }}>
+                <span className="d-inline-flex align-items-center gap-2" style={{ color: "#f5f0e8", fontSize: "0.82rem", fontWeight: 500 }}>
+                  <span
+                    style={{
+                      width: "30px",
+                      height: "30px",
+                      borderRadius: "2px",
+                      border: "1px solid rgba(201, 162, 94, 0.5)",
+                      backgroundColor: "rgba(201, 162, 94, 0.12)",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      fontSize: "0.8rem",
+                      fontFamily: "var(--font-display)",
+                      fontWeight: 600,
+                      color: "#c9a25e",
+                    }}
+                  >
                     {user?.username?.charAt(0).toUpperCase() || "U"}
-                  </div>
+                  </span>
                   <span>{user?.username || "Account"}</span>
                 </span>
               }
@@ -120,36 +142,35 @@ export default function NavbarPrivate() {
               align="end"
               className="ms-lg-2 nav-dropdown-dark"
             >
-              <div style={{
-                background: "rgba(15, 23, 42, 0.96)",
-                backdropFilter: "blur(16px)",
-                WebkitBackdropFilter: "blur(16px)",
-                border: "1px solid rgba(255, 255, 255, 0.14)",
-                borderRadius: "16px",
-                padding: "8px",
-                minWidth: "210px",
-                boxShadow: "0 16px 36px rgba(0, 0, 0, 0.55)"
-              }}>
+              <div
+                style={{
+                  backgroundColor: "#1b1815",
+                  border: "1px solid rgba(235, 226, 211, 0.2)",
+                  borderRadius: "2px",
+                  padding: "8px",
+                  minWidth: "200px",
+                  boxShadow: "0 16px 36px rgba(0, 0, 0, 0.5)",
+                }}
+              >
                 <div className="px-3 py-2 border-bottom border-secondary mb-2">
-                  <div className="fw-bold text-white fs-6">{user?.username}</div>
+                  <div className="fw-semibold" style={{ color: "#f5f0e8", fontSize: "0.9rem" }}>{user?.username}</div>
                   {user?.email && (
-                    <div className="text-muted small" style={{ fontSize: "0.75rem" }}>{user.email}</div>
+                    <div className="small" style={{ color: "#9a9186", fontSize: "0.75rem" }}>{user.email}</div>
                   )}
-                  <span className="badge-coral mt-1 d-inline-block rounded-pill px-2 py-1" style={{ fontSize: "0.65rem" }}>{user?.role || "User"}</span>
+                  <span className="eyebrow mt-1" style={{ fontSize: "0.62rem" }}>{user?.role || "Guest"}</span>
                 </div>
 
                 {isAdmin && (
-                  <NavDropdown.Item as={Link} to="/add_item" className="hover-white py-2 px-3 rounded">
-                    ➕ Add Dish
+                  <NavDropdown.Item as={Link} to="/add_item" className="py-2 px-3">
+                    Add New Dish
                   </NavDropdown.Item>
                 )}
 
-                <NavDropdown.Item onClick={handleLogout} className="text-rose-400 py-2 px-3 rounded fw-medium">
-                  🚪 Logout
+                <NavDropdown.Item onClick={handleLogout} className="py-2 px-3" style={{ color: "#d87a62" }}>
+                  Sign Out
                 </NavDropdown.Item>
               </div>
             </NavDropdown>
-
           </Nav>
         </Navbar.Collapse>
       </Container>

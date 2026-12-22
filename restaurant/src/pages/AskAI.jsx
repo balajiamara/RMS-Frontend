@@ -24,13 +24,13 @@ export default function AskAI() {
   const [hasSearched, setHasSearched] = useState(false);
 
   const moodChips = [
-    { label: "😊 Happy & Energetic", value: "happy" },
-    { label: "🥗 Light & Healthy", value: "light" },
-    { label: "🍕 Comfort Food Craving", value: "comfort" },
-    { label: "😫 Stressed & Tired", value: "stressed" },
-    { label: "🎉 Party / Group Dining", value: "party" },
-    { label: "👑 Special Celebration", value: "special" },
-    { label: "🍵 Recovery / Light Soup", value: "ill" },
+    { label: "Light & Fresh", value: "light" },
+    { label: "Hearty Comfort", value: "comfort" },
+    { label: "Vibrant & Energetic", value: "happy" },
+    { label: "Unwind & Relax", value: "stressed" },
+    { label: "Table for Sharing", value: "party" },
+    { label: "Special Evening", value: "special" },
+    { label: "Warm & Soothing", value: "ill" },
   ];
 
   async function handleAskAI(selectedMood) {
@@ -135,25 +135,23 @@ export default function AskAI() {
       </div>
 
       {/* Mood Selector Hero Box */}
-      <div className="glass-card p-4 p-md-5 mb-4 position-relative overflow-hidden" style={{
-        background: "linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(168, 85, 247, 0.15) 100%)"
-      }}>
+      <div className="surface-card p-4 p-md-5 mb-4">
         <div className="d-flex align-items-center gap-3 mb-3">
           <div style={{
-            width: "50px",
-            height: "50px",
-            borderRadius: "16px",
-            background: "linear-gradient(135deg, #6366f1 0%, #a855f7 100%)",
+            width: "44px",
+            height: "44px",
+            borderRadius: "2px",
+            border: "1px solid rgba(201, 162, 94, 0.45)",
+            background: "rgba(201, 162, 94, 0.1)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            boxShadow: "0 0 25px rgba(99, 102, 241, 0.5)"
           }}>
-            <Bot size={28} className="text-white" />
+            <Bot size={22} style={{ color: "#c9a25e" }} />
           </div>
           <div>
-            <h4 className="fw-bold text-white mb-0">What are you in the mood for today?</h4>
-            <p className="text-muted small mb-0">Pick a mood chip below and let our AI curate dish recommendations for you.</p>
+            <h4 className="font-display mb-0" style={{ fontSize: "1.6rem" }}>What are you in the mood for today?</h4>
+            <p className="text-muted small mb-0">Select a dining preference below for tailored suggestions from our menu.</p>
           </div>
         </div>
 
@@ -245,13 +243,13 @@ export default function AskAI() {
                       <h4 className="fw-bold text-white mb-2">{it.DishName}</h4>
 
                       {it.reason && (
-                        <div className="p-3 rounded-3 mb-3 flex-grow-1" style={{
-                          background: "rgba(99, 102, 241, 0.15)",
-                          borderLeft: "4px solid #6366f1",
-                          fontSize: "0.82rem",
-                          color: "#cbd5e1"
+                        <div className="p-3 mb-3 flex-grow-1" style={{
+                          background: "rgba(201, 162, 94, 0.08)",
+                          borderLeft: "2px solid #c9a25e",
+                          fontSize: "0.84rem",
+                          color: "#c4bbb0"
                         }}>
-                          <strong className="text-purple-300 d-block mb-1">🤖 Chef AI Note:</strong>
+                          <strong className="eyebrow d-block mb-1" style={{ fontSize: "0.62rem" }}>Chef&apos;s Note</strong>
                           <span>{it.reason}</span>
                         </div>
                       )}

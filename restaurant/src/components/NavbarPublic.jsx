@@ -16,27 +16,22 @@ export default function NavbarPublic() {
     >
       <Container>
         {/* Left Brand */}
-        <Navbar.Brand as={Link} to="/" className="d-flex align-items-center gap-3">
-          <div style={{
-            background: "linear-gradient(135deg, #f43f5e 0%, #fb923c 100%)",
-            padding: "2px",
-            borderRadius: "14px",
-            boxShadow: "0 0 20px rgba(244, 63, 94, 0.4)"
-          }}>
+        <Navbar.Brand as={Link} to="/" className="d-flex align-items-center gap-3 navbar-brand-plate">
+          <div className="navbar-logo-frame">
             <img
               src={logo}
               alt="Thindaam Logo"
-              width="42"
-              height="36"
-              style={{ borderRadius: "12px", objectFit: "cover" }}
+              width="64"
+              height="44"
+              className="navbar-logo-img"
             />
           </div>
-          <div className="d-flex flex-column">
-            <span className="fw-extrabold fs-4 text-gradient-coral" style={{ letterSpacing: "-0.5px" }}>
+          <div className="d-flex flex-column" style={{ lineHeight: 1.05 }}>
+            <span className="font-display navbar-brand-title">
               Thindaam
             </span>
-            <span className="text-uppercase fw-semibold navbar-brand-sub">
-              Gourmet Dining
+            <span className="text-uppercase fw-medium navbar-brand-sub">
+              Fine Dining
             </span>
           </div>
         </Navbar.Brand>
@@ -44,8 +39,8 @@ export default function NavbarPublic() {
         <Navbar.Toggle aria-controls="public-navbar-nav" className="navbar-public-toggler" />
 
         <Navbar.Collapse id="public-navbar-nav">
-          <Nav className="ms-auto align-items-lg-center gap-3 mt-3 mt-lg-0">
-            <Nav.Link as={NavLink} to="/" className="px-3 fw-medium navbar-public-link" activeClassName="text-white fw-bold">
+          <Nav className="ms-auto align-items-lg-center gap-2 gap-lg-3 mt-3 mt-lg-0 navbar-items-plate">
+            <Nav.Link as={NavLink} to="/" end className="fw-medium navbar-public-link">
               Home
             </Nav.Link>
 

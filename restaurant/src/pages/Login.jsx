@@ -108,15 +108,15 @@ export default function Login() {
     e.preventDefault();
     setError("");
 
-    if (!email || !password) {
-      setError("Email and Password required");
+    if (!email.trim() || !password) {
+      setError("Enter your email address and password.");
       return;
     }
 
     setLoading(true);
     try {
       const form = new FormData();
-      form.append("Email", email);
+      form.append("Email", email.trim());
       form.append("Password", password);
 
       const data = await apiPostForm("auth/login", form);
@@ -132,16 +132,38 @@ export default function Login() {
       await loadUser();
       nav("/home");
     } catch (err) {
-      setError(err.data?.error || "Login failed");
+      const rawMsg = String(err?.data?.error || err?.data?.msg || err?.message || "").trim();
+      const lower = rawMsg.toLowerCase();
+
+      if (
+        err?.status === 404 ||
+        lower.includes("not found") ||
+        lower.includes("no user") ||
+        lower.includes("does not exist") ||
+        lower.includes("user not") ||
+        lower.includes("email not")
+      ) {
+        setError("User Not Found");
+      } else if (
+        lower.includes("password") ||
+        lower.includes("incorrect") ||
+        lower.includes("wrong") ||
+        lower.includes("invalid credentials") ||
+        err?.status === 401
+      ) {
+        setError("Incorrect password. Please try again.");
+      } else {
+        setError(rawMsg || "Unable to sign in right now. Please try again.");
+      }
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-  setEmail("");
-  setPassword("");
-}, []);
+    setEmail("");
+    setPassword("");
+  }, []);
 
   return (
     <div
@@ -149,34 +171,48 @@ export default function Login() {
       style={{ backgroundImage: `url(${dine2})` }}
     >
       <div className="auth-card">
-        <h2>Login</h2>
+        <h2>Sign In</h2>
+        <p className="auth-subtitle">Welcome back to Thindaam.</p>
 
         <form onSubmit={handleSubmit} autoComplete="off">
           <input
             type="email"
-            placeholder="Enter your Email"
+            placeholder="Email address"
             value={email}
             autoComplete="new-email"
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (error) setError("");
+            }}
           />
 
           <input
             type="password"
-            placeholder="Enter your Password"
+            placeholder="Password"
             value={password}
             autoComplete="new-password"
-            onChange={(e) => setPassword(e.target.value)}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              if (error) setError("");
+            }}
           />
 
           <button type="submit" disabled={loading}>
-            {loading ? "Logging in..." : "Login"}
+            {loading ? "Signing in..." : "Sign In"}
           </button>
         </form>
 
-        {error && <p className="auth-error">{error}</p>}
+        {error && (
+          <p
+            role="alert"
+            className={`auth-error ${error === "User Not Found" ? "auth-error-strong" : ""}`}
+          >
+            {error}
+          </p>
+        )}
 
         <p>
-          Don’t have an account? <Link to="/register">Register</Link>
+          New to Thindaam? <Link to="/register">Create an account</Link>
         </p>
       </div>
     </div>

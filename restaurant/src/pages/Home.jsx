@@ -101,23 +101,25 @@ export default function Home() {
       <div className="overlay"></div>
 
       {/* Content */}
-      <div className="content container" style={{ maxWidth: 760 }}>
-        <div className="glass-card p-4 p-md-5 text-center">
-          <div className="badge-glass badge-coral mb-3">
-            <span>{isAdmin ? "Admin Portal" : "Welcome Back"}</span>
-          </div>
-          <h1 className="display-5 fw-extrabold text-white mb-2">
-            Welcome, <span className="text-gradient-coral">{user?.username}</span>
+      <div className="content container" style={{ maxWidth: 680 }}>
+        <div className="surface-card p-4 p-md-5 text-center" style={{ backgroundColor: "rgba(27, 24, 21, 0.92)" }}>
+          <span className="eyebrow mb-3">
+            {isAdmin ? "Management Console" : "Guest Account"}
+          </span>
+          <h1 className="font-display mb-2" style={{ fontSize: "clamp(2.1rem, 4vw, 3rem)", color: "#f5f0e8" }}>
+            Welcome, {user?.username}
           </h1>
-          <p className="text-muted fs-6 mb-4 text-capitalize">
-            Role: <strong className="text-white">{user?.role}</strong>
+          <p className="mb-4 text-uppercase" style={{ color: "#9a9186", fontSize: "0.75rem", letterSpacing: "0.14em" }}>
+            Role: {user?.role}
           </p>
+
+          <hr className="hairline-rule my-4" />
 
           <div className="d-flex flex-wrap justify-content-center gap-3">
             {isAdmin ? (
               <>
                 <button className="btn-glass px-4 py-3" onClick={() => nav("/manage_users")}>
-                  View Users
+                  Manage Users
                 </button>
                 <button className="btn-coral px-4 py-3" onClick={() => nav("/menu")}>
                   View Menu
@@ -126,7 +128,7 @@ export default function Home() {
             ) : (
               <>
                 <button className="btn-glass px-4 py-3" onClick={() => nav(`/editusers/${user.userid}`)}>
-                  Update My Details
+                  Edit My Details
                 </button>
                 <button className="btn-coral px-4 py-3" onClick={() => nav("/menu")}>
                   View Menu

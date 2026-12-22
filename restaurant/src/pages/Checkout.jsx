@@ -182,87 +182,84 @@ export default function Checkout() {
       {error && <div className="glass-card p-4 text-center text-danger mb-4">{error}</div>}
 
       {paymentDone ? (
-        <div className="glass-card p-5 text-center">
-          <div className="mx-auto mb-4" style={{
-            width: "80px",
-            height: "80px",
-            borderRadius: "50%",
-            background: "rgba(16, 185, 129, 0.2)",
-            border: "1px solid rgba(16, 185, 129, 0.4)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center"
+        <div className="surface-card p-5 text-center">
+          <div className="mx-auto mb-4 d-flex align-items-center justify-content-center" style={{
+            width: "68px",
+            height: "68px",
+            borderRadius: "2px",
+            border: "1px solid rgba(108, 154, 118, 0.5)",
+            background: "rgba(108, 154, 118, 0.14)",
           }}>
-            <CheckCircle2 size={44} className="text-emerald-400" />
+            <CheckCircle2 size={32} style={{ color: "#9ec8a7" }} />
           </div>
 
-          <h2 className="fw-extrabold text-white mb-2">Payment Successful! 🎉</h2>
-          <p className="text-muted fs-6 mb-4">Your order has been received by the kitchen and is being prepared with care.</p>
+          <h2 className="font-display mb-2" style={{ fontSize: "2.2rem" }}>Payment Confirmed</h2>
+          <p className="text-muted mb-4">Your order has been received by the kitchen and is being prepared.</p>
 
-          <div className="glass-card p-4 mb-4 text-start" style={{ background: "rgba(15, 23, 42, 0.7)" }}>
-            <div className="d-flex justify-content-between mb-2">
-              <span className="text-muted">Order ID:</span>
-              <strong className="text-white">{orderId}</strong>
+          <div className="p-4 mb-4 text-start" style={{ background: "#141210", border: "1px solid rgba(235, 226, 211, 0.14)" }}>
+            <div className="d-flex justify-content-between mb-2 small">
+              <span style={{ color: "#9a9186" }}>Order ID</span>
+              <strong style={{ color: "#f5f0e8" }}>{orderId}</strong>
             </div>
-            <div className="d-flex justify-content-between mb-2">
-              <span className="text-muted">Total Amount Paid:</span>
-              <strong className="text-emerald-400">₹{Number(total).toFixed(2)}</strong>
+            <div className="d-flex justify-content-between mb-2 small">
+              <span style={{ color: "#9a9186" }}>Amount Paid</span>
+              <strong className="tabular-nums" style={{ color: "#c9a25e" }}>₹{Number(total).toFixed(2)}</strong>
             </div>
-            <div className="d-flex justify-content-between">
-              <span className="text-muted">Status:</span>
-              <span className="badge-green">Preparing in Kitchen</span>
+            <div className="d-flex justify-content-between small">
+              <span style={{ color: "#9a9186" }}>Status</span>
+              <span className="badge-green">Preparing</span>
             </div>
           </div>
 
           <div className="d-flex flex-wrap gap-3 justify-content-center">
-            <button onClick={() => nav("/orders")} className="btn-coral px-4 py-3 d-inline-flex align-items-center gap-2">
-              <PackageCheck size={18} />
-              <span>Track Live Order</span>
+            <button onClick={() => nav("/orders")} className="btn-coral d-inline-flex align-items-center gap-2">
+              <PackageCheck size={16} />
+              <span>Track Order</span>
             </button>
-            <button onClick={() => nav("/menu")} className="btn-glass px-4 py-3 d-inline-flex align-items-center gap-2">
-              <UtensilsCrossed size={18} />
+            <button onClick={() => nav("/menu")} className="btn-glass d-inline-flex align-items-center gap-2">
+              <UtensilsCrossed size={16} />
               <span>Back to Menu</span>
             </button>
           </div>
         </div>
       ) : (
-        <div className="glass-card p-4 p-md-5">
+        <div className="surface-card p-4 p-md-5">
           {!orderId ? (
             <div className="text-center py-4">
               <p className="text-muted mb-4">No active order session found.</p>
-              <button onClick={placeOrder} className="btn-coral px-4 py-3">
-                Generate Order & Pay
+              <button onClick={placeOrder} className="btn-coral">
+                Generate Order &amp; Pay
               </button>
             </div>
           ) : (
             <div>
-              <div className="d-flex justify-content-between align-items-center pb-3 border-bottom border-secondary mb-4">
+              <div className="d-flex justify-content-between align-items-baseline pb-3 border-bottom border-secondary mb-4">
                 <div>
-                  <span className="text-muted small d-block">Order Reference</span>
-                  <strong className="text-white fs-5">{orderId}</strong>
+                  <span className="small d-block" style={{ color: "#9a9186" }}>Order Reference</span>
+                  <strong className="tabular-nums" style={{ color: "#f5f0e8", fontSize: "1.1rem" }}>{orderId}</strong>
                 </div>
                 <div className="text-end">
-                  <span className="text-muted small d-block">Total Payable</span>
-                  <strong className="fs-4 text-gradient-coral">₹{total ?? "—"}</strong>
+                  <span className="small d-block" style={{ color: "#9a9186" }}>Total Payable</span>
+                  <strong className="font-display tabular-nums" style={{ fontSize: "1.8rem", color: "#c9a25e" }}>₹{total ?? "—"}</strong>
                 </div>
               </div>
 
-              <h5 className="fw-bold text-white mb-3 d-flex align-items-center gap-2">
-                <CreditCard size={20} className="text-rose-400" />
-                <span>Credit / Debit Card Payment</span>
+              <h5 className="text-uppercase small mb-3 d-flex align-items-center gap-2" style={{ letterSpacing: "0.1em", color: "#c4bbb0" }}>
+                <CreditCard size={16} style={{ color: "#c9a25e" }} />
+                <span>Card Payment</span>
               </h5>
 
               {!stripePromise ? (
-                <div className="text-center text-muted py-4">Loading Stripe Gateway...</div>
+                <div className="text-center text-muted py-4">Loading payment form...</div>
               ) : (
                 <Elements stripe={stripePromise}>
                   <StripeForm orderId={orderId} onSuccess={() => setPaymentDone(true)} markPaidLocally={markPaidLocally} />
                 </Elements>
               )}
 
-              <div className="d-flex align-items-center justify-content-center gap-2 text-muted small mt-4 pt-3 border-top border-secondary">
-                <ShieldCheck size={16} className="text-emerald-400" />
-                <span>Protected by 256-bit SSL Stripe Encryption</span>
+              <div className="d-flex align-items-center justify-content-center gap-2 small mt-4 pt-3 border-top border-secondary" style={{ color: "#9a9186" }}>
+                <ShieldCheck size={14} style={{ color: "#9ec8a7" }} />
+                <span>Protected by SSL Stripe Encryption</span>
               </div>
             </div>
           )}

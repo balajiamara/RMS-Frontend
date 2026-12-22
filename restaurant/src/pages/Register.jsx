@@ -56,10 +56,9 @@
 // }
 
 
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { useNavigate, Link } from "react-router-dom";
 import { apiPostForm } from "../api/api";
-import { useEffect } from "react";
 import dine2 from "../assets/tab1.jpg";
 import "../styles/Auth.css";
 
@@ -69,35 +68,39 @@ export default function Register() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [msg, setMsg] = useState("");
+  const [isSuccess, setIsSuccess] = useState(false);
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setMsg("");
+    setIsSuccess(false);
 
-    if (!username || !email || !password) {
-      setMsg("All fields are required");
+    if (!username.trim() || !email.trim() || !password) {
+      setMsg("Please fill in all fields.");
       return;
     }
 
     setLoading(true);
     try {
       const form = new FormData();
-      form.append("Username", username);
-      form.append("Email", email);
+      form.append("Username", username.trim());
+      form.append("Email", email.trim());
       form.append("Password", password);
 
       await apiPostForm("auth/register/", form);
-      setMsg("Registration successful! Redirecting...");
-      setTimeout(() => navigate("/login", {replace:true}), 1200);
+      setIsSuccess(true);
+      setMsg("Account created. Redirecting to sign in...");
+      setTimeout(() => navigate("/login", { replace: true }), 1200);
     } catch (err) {
-      setMsg(err.data?.error || "Registration failed");
+      setIsSuccess(false);
+      setMsg(err.data?.error || "Unable to create your account. Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
-    useEffect(() => {
+  useEffect(() => {
     setEmail("");
     setPassword("");
   }, []);
@@ -108,37 +111,56 @@ export default function Register() {
       style={{ backgroundImage: `url(${dine2})` }}
     >
       <div className="auth-card">
-        <h2>Register</h2>
+        <h2>Create Account</h2>
+        <p className="auth-subtitle">Join Thindaam to reserve and order.</p>
 
         <form onSubmit={handleSubmit} autoComplete="off">
           <input
-            placeholder="Username"
+            placeholder="Full name or username"
             value={username}
             autoComplete="new-username"
-            onChange={(e) => setUsername(e.target.value)}
+            onChange={(e) => {
+              setUsername(e.target.value);
+              if (msg && !isSuccess) setMsg("");
+            }}
           />
 
           <input
-            placeholder="Email"
+            type="email"
+            placeholder="Email address"
             value={email}
             autoComplete="email"
-            onChange={(e) => setEmail(e.target.value)}
+            onChange={(e) => {
+              setEmail(e.target.value);
+              if (msg && !isSuccess) setMsg("");
+            }}
           />
 
           <input
             type="password"
-            placeholder="Password"
+            placeholder="Create a password"
             value={password}
-            autoComplete="password"
-            onChange={(e) => setPassword(e.target.value)}
+            autoComplete="new-password"
+            onChange={(e) => {
+              setPassword(e.target.value);
+              if (msg && !isSuccess) setMsg("");
+            }}
           />
 
           <button type="submit" disabled={loading}>
-            {loading ? "Registering..." : "Register"}
+            {loading ? "Creating account..." : "Create Account"}
           </button>
         </form>
 
-        {msg && <p className="auth-error">{msg}</p>}
+        {msg && (
+          <p role="alert" className={isSuccess ? "auth-success" : "auth-error"}>
+            {msg}
+          </p>
+        )}
+
+        <p>
+          Already have an account? <Link to="/login">Sign in</Link>
+        </p>
       </div>
     </div>
   );

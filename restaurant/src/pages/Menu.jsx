@@ -147,135 +147,127 @@ export default function MenuPage() {
   ];
 
   return (
-    <Container className="py-4">
-      {/* Header Banner */}
-      <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <Container className="py-5">
+      {/* Editorial Menu Header */}
+      <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4 pb-4 border-bottom border-secondary">
         <div>
-          <div className="badge-glass badge-coral mb-2">
-            <Flame size={14} className="text-rose-400" />
-            <span>Freshly Cooked Gourmet Menu</span>
-          </div>
-          <h2 className="display-6 fw-extrabold text-white mb-0">
-            Explore Culinary <span className="text-gradient-coral">Delights</span>
+          <span className="eyebrow mb-2">Thindaam Kitchen</span>
+          <h2 className="font-display mb-0" style={{ fontSize: "clamp(2.1rem, 4vw, 3rem)", lineHeight: 1.1 }}>
+            The Menu
           </h2>
         </div>
 
-        <div className="d-flex gap-2 align-items-center">
+        <div className="d-flex flex-wrap gap-2 align-items-center">
           <button onClick={() => nav("/ask-ai")} className="btn-glass d-inline-flex align-items-center gap-2">
-            <Bot size={18} className="text-purple-400" />
-            <span>Ask Chef AI</span>
+            <Bot size={15} />
+            <span>Chef&apos;s Picks</span>
           </button>
 
           {isAdmin && (
             <button onClick={() => nav("/add_item")} className="btn-coral d-inline-flex align-items-center gap-2">
-              <Plus size={18} />
-              <span>Add New Dish</span>
+              <Plus size={15} />
+              <span>Add Dish</span>
             </button>
           )}
 
           {!isAdmin && cartHasItems && (
             <button onClick={() => nav("/cart")} className="btn-coral d-inline-flex align-items-center gap-2">
-              <ShoppingBag size={18} />
-              <span>Go to Cart</span>
+              <ShoppingBag size={15} />
+              <span>View Cart</span>
             </button>
           )}
         </div>
       </div>
 
-      {/* Filter & Search Bar */}
-      <div className="glass-card p-3 p-md-4 mb-4">
-        <Row className="g-3 align-items-center">
-          {/* Search Input */}
-          <Col md={5} lg={4}>
-            <div className="position-relative">
-              <Search size={18} className="position-absolute text-muted" style={{ top: "14px", left: "14px" }} />
-              <input
-                type="text"
-                placeholder="Search by dish name or ingredients..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="glass-input w-100 ps-5"
-              />
-            </div>
-          </Col>
-
-          {/* Type Filter Pill Tabs */}
-          <Col md={4} lg={4} className="d-flex gap-2">
-            <button
-              className={`btn-glass flex-grow-1 text-center py-2 ${dishType === "" ? "border-danger text-rose-400" : "text-muted"}`}
-              onClick={() => setDishType("")}
-            >
-              All Types
-            </button>
-            <button
-              className={`btn-glass flex-grow-1 text-center py-2 ${dishType === "Veg" ? "border-success text-emerald-400" : "text-muted"}`}
-              onClick={() => setDishType("Veg")}
-            >
-              🥬 Veg
-            </button>
-            <button
-              className={`btn-glass flex-grow-1 text-center py-2 ${dishType === "Non-Veg" ? "border-danger text-rose-400" : "text-muted"}`}
-              onClick={() => setDishType("Non-Veg")}
-            >
-              🍖 Non-Veg
-            </button>
-          </Col>
-
-          {/* Max Price Slider */}
-          <Col md={3} lg={4} className="d-flex align-items-center gap-3">
-            <span className="text-muted small text-nowrap">Max Price: <strong className="text-white">₹{maxPrice}</strong></span>
-            <input
-              type="range"
-              min="50"
-              max="1000"
-              step="50"
-              value={maxPrice}
-              onChange={(e) => setMaxPrice(Number(e.target.value))}
-              className="form-range"
-            />
-          </Col>
-        </Row>
-
-        {/* Category Pills Bar */}
-        <div className="d-flex gap-2 overflow-auto pt-3 border-top border-secondary mt-3 pb-1" style={{ scrollbarWidth: "none" }}>
-          {categories.map((cat) => (
-            <button
-              key={cat.value}
-              onClick={() => setCategory(cat.value)}
-              className={`btn-glass py-2 px-3 text-nowrap ${category === cat.value ? "btn-coral text-white" : "text-muted"}`}
-              style={{ fontSize: "0.85rem", borderRadius: "20px" }}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
+      {/* Category Underline Tabs */}
+      <div className="d-flex align-items-center overflow-auto border-bottom border-secondary mb-4" style={{ scrollbarWidth: "none" }}>
+        {categories.map((cat) => (
+          <button
+            key={cat.value}
+            onClick={() => setCategory(cat.value)}
+            className={`menu-tab ${category === cat.value ? "active" : ""}`}
+          >
+            {cat.label}
+          </button>
+        ))}
       </div>
 
-      {/* Menu Grid Content */}
-      {error && <div className="glass-card p-4 text-center text-danger mb-4">{error}</div>}
+      {/* Restrained Search & Filter Strip */}
+      <Row className="g-3 align-items-center mb-5">
+        <Col md={5} lg={4}>
+          <div className="position-relative">
+            <Search size={16} className="position-absolute" style={{ top: "13px", left: "14px", color: "#9a9186" }} />
+            <input
+              type="text"
+              placeholder="Search dishes or ingredients"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="glass-input w-100 ps-5"
+            />
+          </div>
+        </Col>
 
-      <Row className="g-4">
+        <Col md={4} lg={4} className="d-flex gap-2">
+          <button
+            className={`btn-glass flex-grow-1 text-center py-2 ${dishType === "" ? "btn-coral" : ""}`}
+            onClick={() => setDishType("")}
+          >
+            All
+          </button>
+          <button
+            className={`btn-glass flex-grow-1 text-center py-2 ${dishType === "Veg" ? "btn-coral" : ""}`}
+            onClick={() => setDishType("Veg")}
+          >
+            Vegetarian
+          </button>
+          <button
+            className={`btn-glass flex-grow-1 text-center py-2 ${dishType === "Non-Veg" ? "btn-coral" : ""}`}
+            onClick={() => setDishType("Non-Veg")}
+          >
+            Non-Veg
+          </button>
+        </Col>
+
+        <Col md={3} lg={4} className="d-flex align-items-center gap-3">
+          <span className="small text-nowrap tabular-nums" style={{ color: "#b8afa2" }}>
+            Up to <strong style={{ color: "#f5f0e8" }}>₹{maxPrice}</strong>
+          </span>
+          <input
+            type="range"
+            min="50"
+            max="1000"
+            step="50"
+            value={maxPrice}
+            onChange={(e) => setMaxPrice(Number(e.target.value))}
+            className="form-range"
+          />
+        </Col>
+      </Row>
+
+      {/* Menu Grid */}
+      {error && (
+        <div className="surface-card p-4 text-center mb-4" style={{ color: "#e0927c" }}>
+          {error}
+        </div>
+      )}
+
+      <Row className="g-4 g-lg-5">
         {loading ? (
-          // Skeleton Cards
           [1, 2, 3, 4, 5, 6].map((n) => (
-            <Col key={n} xs={12} sm={6} md={4} lg={4}>
-              <div className="glass-card p-3 h-100">
-                <div className="skeleton mb-3" style={{ height: "180px" }} />
-                <div className="skeleton mb-2" style={{ height: "24px", width: "70%" }} />
-                <div className="skeleton mb-3" style={{ height: "16px", width: "90%" }} />
-                <div className="d-flex justify-content-between align-items-center">
-                  <div className="skeleton" style={{ height: "24px", width: "30%" }} />
-                  <div className="skeleton" style={{ height: "36px", width: "40%" }} />
-                </div>
+            <Col key={n} xs={12} sm={6} lg={4}>
+              <div className="h-100">
+                <div className="skeleton mb-3" style={{ height: "210px" }} />
+                <div className="skeleton mb-2" style={{ height: "22px", width: "65%" }} />
+                <div className="skeleton mb-3" style={{ height: "14px", width: "90%" }} />
+                <div className="skeleton" style={{ height: "32px", width: "35%" }} />
               </div>
             </Col>
           ))
         ) : items.length === 0 ? (
           <Col xs={12}>
-            <div className="glass-card p-5 text-center my-4">
-              <Sparkles size={48} className="text-muted mb-3" />
-              <h4 className="fw-bold text-white mb-2">No Dishes Found</h4>
-              <p className="text-muted small mb-3">Try clearing search filters or pick a different category.</p>
+            <div className="surface-card p-5 text-center my-4">
+              <h4 className="font-display mb-2" style={{ fontSize: "1.8rem" }}>No dishes match your filters</h4>
+              <p className="text-muted small mb-4">Clear your search or choose another category to view the full menu.</p>
               <button
                 onClick={() => { setSearchTerm(""); setCategory(""); setDishType(""); setMaxPrice(1000); }}
                 className="btn-glass"
@@ -290,97 +282,107 @@ export default function MenuPage() {
             const isVeg = (it.DishType || "Veg").toLowerCase() === "veg";
 
             return (
-              <Col key={id} xs={12} sm={6} md={4} lg={4}>
-                <div className="glass-card glass-card-hover h-100 overflow-hidden d-flex flex-column">
-                  {/* Dish Image Banner */}
-                  <div className="position-relative overflow-hidden" style={{ height: "190px" }}>
+              <Col key={id} xs={12} sm={6} lg={4}>
+                <article className="h-100 d-flex flex-column pb-4" style={{ borderBottom: "1px solid rgba(235, 226, 211, 0.14)" }}>
+                  {/* Photography Frame */}
+                  <div
+                    className="position-relative overflow-hidden mb-3 cursor-pointer"
+                    style={{ height: "220px", borderRadius: "2px", backgroundColor: "#1b1815" }}
+                    onClick={() => setSelectedDish(it)}
+                  >
                     <img
                       src={it.Image || "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80"}
                       alt={it.DishName}
-                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                      style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.35s ease" }}
                       onError={(e) => { e.target.src = "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80"; }}
                     />
                     <div style={{ position: "absolute", top: "12px", left: "12px" }}>
-                      <span className={isVeg ? "badge-green" : "badge-coral"}>
-                        {isVeg ? "🥬 Veg" : "🍖 Non-Veg"}
-                      </span>
-                    </div>
-
-                    <div style={{ position: "absolute", top: "12px", right: "12px" }}>
-                      <span className="badge-glass badge-amber fw-bold">
-                        <Star size={12} fill="#f59e0b" className="text-warning" />
-                        4.8
+                      <span className={isVeg ? "badge-green" : "badge-nonveg"}>
+                        {isVeg ? "Veg" : "Non-Veg"}
                       </span>
                     </div>
                   </div>
 
-                  {/* Card Content */}
-                  <div className="p-3 p-md-4 d-flex flex-column flex-grow-1">
-                    <div className="text-muted small mb-1 text-uppercase fw-semibold" style={{ fontSize: "0.7rem", letterSpacing: "1px" }}>
-                      {it.Category || "Chef Special"}
-                    </div>
+                  {/* Category eyebrow */}
+                  <div className="eyebrow mb-1" style={{ fontSize: "0.64rem", color: "#9a9186" }}>
+                    {it.Category || "Chef Special"}
+                  </div>
 
-                    <h4 className="fw-bold text-white mb-2 text-truncate" title={it.DishName}>
+                  {/* Title & Price baseline */}
+                  <div className="d-flex justify-content-between align-items-baseline gap-2 mb-2">
+                    <h4
+                      className="font-display mb-0 text-truncate"
+                      title={it.DishName}
+                      style={{ fontSize: "1.45rem", color: "#f5f0e8" }}
+                    >
                       {it.DishName}
                     </h4>
+                    <span
+                      className="tabular-nums text-nowrap"
+                      style={{ fontSize: "1rem", fontWeight: 500, color: "#c9a25e" }}
+                    >
+                      ₹{it.Price}
+                    </span>
+                  </div>
 
-                    <p className="text-muted small mb-3 flex-grow-1" style={{
+                  {/* Description */}
+                  <p
+                    className="small mb-3 flex-grow-1"
+                    style={{
+                      color: "#b8afa2",
                       display: "-webkit-box",
                       WebkitLineClamp: 2,
                       WebkitBoxOrient: "vertical",
                       overflow: "hidden",
-                      minHeight: "38px"
-                    }}>
-                      {it.Ingredients}
-                    </p>
+                      minHeight: "40px",
+                      lineHeight: 1.6,
+                    }}
+                  >
+                    {it.Ingredients}
+                  </p>
 
-                    <div className="d-flex align-items-center justify-content-between pt-3 border-top border-secondary mt-auto">
-                      <div>
-                        <span className="text-muted small d-block" style={{ fontSize: "0.7rem" }}>Price</span>
-                        <span className="fs-5 fw-extrabold text-white">₹{it.Price}</span>
-                      </div>
+                  {/* Actions */}
+                  <div className="d-flex align-items-center justify-content-between mt-auto pt-2">
+                    <button
+                      onClick={() => setSelectedDish(it)}
+                      className="btn-glass py-2 px-3"
+                      style={{ fontSize: "0.7rem" }}
+                    >
+                      Details
+                    </button>
 
-                      <div className="d-flex gap-2">
-                        <button
-                          onClick={() => setSelectedDish(it)}
-                          className="btn-glass p-2"
-                          title="Quick View"
-                        >
-                          <Eye size={18} />
-                        </button>
-
-                        {isAdmin ? (
-                          <>
-                            <button
-                              onClick={() => nav(`/modify_item/${encodeURIComponent(id)}`)}
-                              className="btn-glass p-2 text-warning"
-                              title="Edit Dish"
-                            >
-                              <Edit3 size={18} />
-                            </button>
-                            <button
-                              onClick={() => handleDelete(id)}
-                              className="btn-glass p-2 text-danger"
-                              title="Delete Dish"
-                            >
-                              <Trash2 size={18} />
-                            </button>
-                          </>
-                        ) : (
+                    <div className="d-flex gap-2">
+                      {isAdmin ? (
+                        <>
                           <button
-                            onClick={() => handleAddToCart(id)}
-                            disabled={addingId === id}
-                            className="btn-coral d-inline-flex align-items-center gap-1 py-2 px-3"
-                            style={{ fontSize: "0.85rem" }}
+                            onClick={() => nav(`/modify_item/${encodeURIComponent(id)}`)}
+                            className="btn-glass p-2"
+                            title="Edit Dish"
                           >
-                            <ShoppingBag size={16} />
-                            <span>{addingId === id ? "Adding..." : "Add"}</span>
+                            <Edit3 size={15} />
                           </button>
-                        )}
-                      </div>
+                          <button
+                            onClick={() => handleDelete(id)}
+                            className="btn-glass p-2"
+                            style={{ color: "#d87a62" }}
+                            title="Delete Dish"
+                          >
+                            <Trash2 size={15} />
+                          </button>
+                        </>
+                      ) : (
+                        <button
+                          onClick={() => handleAddToCart(id)}
+                          disabled={addingId === id}
+                          className="btn-coral py-2 px-3"
+                          style={{ fontSize: "0.7rem" }}
+                        >
+                          {addingId === id ? "Adding..." : "Add to Order"}
+                        </button>
+                      )}
                     </div>
                   </div>
-                </div>
+                </article>
               </Col>
             );
           })
@@ -391,31 +393,39 @@ export default function MenuPage() {
       {selectedDish && (
         <Modal show={true} onHide={() => setSelectedDish(null)} centered dialogClassName="glass-modal">
           <Modal.Header closeButton closeVariant="white">
-            <Modal.Title className="fw-bold text-white">{selectedDish.DishName}</Modal.Title>
+            <Modal.Title className="font-display" style={{ fontSize: "1.7rem", color: "#f5f0e8" }}>
+              {selectedDish.DishName}
+            </Modal.Title>
           </Modal.Header>
           <Modal.Body className="p-4">
             <img
               src={selectedDish.Image}
               alt={selectedDish.DishName}
-              className="w-100 rounded-4 mb-3"
-              style={{ maxHeight: "250px", objectFit: "cover" }}
+              className="w-100 mb-3"
+              style={{ maxHeight: "260px", objectFit: "cover", borderRadius: "2px" }}
             />
             <div className="d-flex gap-2 mb-3">
               <span className="badge-coral">{selectedDish.Category}</span>
-              <span className={selectedDish.DishType === "Veg" ? "badge-green" : "badge-coral"}>
+              <span className={selectedDish.DishType === "Veg" ? "badge-green" : "badge-nonveg"}>
                 {selectedDish.DishType}
               </span>
             </div>
-            <h6 className="fw-bold text-white mb-2">Ingredients & Recipe Profile:</h6>
-            <p className="text-muted mb-4">{selectedDish.Ingredients}</p>
+            <h6 className="text-uppercase small mb-2" style={{ color: "#9a9186", letterSpacing: "0.1em" }}>
+              Ingredients
+            </h6>
+            <p className="mb-4" style={{ color: "#c4bbb0", lineHeight: 1.7 }}>
+              {selectedDish.Ingredients}
+            </p>
             <div className="d-flex justify-content-between align-items-center pt-3 border-top border-secondary">
-              <span className="fs-4 fw-extrabold text-white">₹{selectedDish.Price}</span>
+              <span className="font-display tabular-nums" style={{ fontSize: "1.7rem", color: "#c9a25e" }}>
+                ₹{selectedDish.Price}
+              </span>
               {!isAdmin && (
                 <button
                   onClick={() => { handleAddToCart(selectedDish.DishId); setSelectedDish(null); }}
                   className="btn-coral"
                 >
-                  Add to Cart
+                  Add to Order
                 </button>
               )}
             </div>

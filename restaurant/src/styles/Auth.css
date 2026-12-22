@@ -1,96 +1,93 @@
 /* ===== PAGE BACKGROUND ===== */
 .auth-page {
-  min-height: calc(100vh - 80px);
-  padding: 24px 16px;
+  min-height: calc(100vh - 76px);
+  padding: 40px 16px;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
 }
 
-/* Dark overlay */
+/* Warm dark overlay */
 .auth-page::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.65);
+  background: rgba(20, 18, 16, 0.78);
 }
 
 /* ===== FORM CARD ===== */
 .auth-card {
   position: relative;
   z-index: 1;
-
   width: 100%;
-  max-width: 400px;
-  padding: 36px 28px;
-
-  background: rgba(15, 23, 42, 0.78);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 20px;
-
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
-  color: #f8fafc;
+  max-width: 420px;
+  padding: 44px 36px;
+  background: #1b1815;
+  border: 1px solid rgba(235, 226, 211, 0.18);
+  border-radius: 3px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  color: #f5f0e8;
   text-align: center;
 }
 
 /* ===== HEADINGS ===== */
 .auth-card h2 {
-  margin-bottom: 22px;
-  font-size: 2rem;
-  font-weight: 700;
-  color: #facc15; /* warm gold */
+  font-family: "Cormorant Garamond", Georgia, serif;
+  margin-bottom: 28px;
+  font-size: 2.3rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #f5f0e8;
 }
 
 /* ===== INPUTS ===== */
 .auth-card input {
   width: 100%;
   padding: 12px 14px;
-  margin-bottom: 14px;
-
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  margin-bottom: 16px;
+  border-radius: 2px;
+  border: 1px solid rgba(235, 226, 211, 0.18);
   outline: none;
-
-  background: rgba(15, 23, 42, 0.85);
-  color: #f8fafc;
-  font-size: 0.95rem;
+  background: #141210;
+  color: #f5f0e8;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.92rem;
+  transition: border-color 0.2s ease;
 }
 
 .auth-card input::placeholder {
-  color: #94a3b8;
+  color: #8c8378;
 }
 
 .auth-card input:focus {
-  box-shadow: 0 0 0 2px #facc15;
+  border-color: #c9a25e;
 }
 
 /* ===== BUTTON ===== */
 .auth-card button {
   width: 100%;
-  padding: 12px;
-
-  border: none;
-  border-radius: 999px;
-
-  background: linear-gradient(135deg, #facc15, #f59e0b);
-  color: #111;
-
+  padding: 13px;
+  margin-top: 6px;
+  border: 1px solid #c9a25e;
+  border-radius: 2px;
+  background: #c9a25e;
+  color: #141210;
+  font-family: "DM Sans", sans-serif;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .auth-card button:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+  background: #d8b574;
+  border-color: #d8b574;
 }
 
 .auth-card button:disabled {
@@ -100,13 +97,13 @@
 
 /* ===== TEXT & LINKS ===== */
 .auth-card p {
-  margin-top: 14px;
-  font-size: 0.9rem;
-  color: #eee;
+  margin-top: 18px;
+  font-size: 0.88rem;
+  color: #b8afa2;
 }
 
 .auth-card a {
-  color: #facc15;
+  color: #c9a25e;
   text-decoration: none;
   font-weight: 500;
 }
@@ -117,7 +114,41 @@
 
 /* ===== ERROR / MESSAGE ===== */
 .auth-error {
-  margin-top: 10px;
-  color: #ffb4b4;
-  font-size: 0.85rem;
+  margin-top: 14px;
+  padding: 11px 14px;
+  border-radius: 2px;
+  background: rgba(184, 86, 60, 0.16);
+  border: 1px solid rgba(184, 86, 60, 0.55);
+  color: #f4b2a0 !important;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.auth-error-strong {
+  background: rgba(184, 86, 60, 0.22);
+  border-color: rgba(216, 122, 98, 0.85);
+  color: #ffd0c4 !important;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.auth-success {
+  margin-top: 14px;
+  padding: 11px 14px;
+  border-radius: 2px;
+  background: rgba(108, 154, 118, 0.16);
+  border: 1px solid rgba(108, 154, 118, 0.55);
+  color: #b7dcc0 !important;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.auth-subtitle {
+  margin: -18px 0 24px !important;
+  font-size: 0.88rem !important;
+  color: #b8afa2 !important;
 }

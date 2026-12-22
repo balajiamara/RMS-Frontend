@@ -21,10 +21,10 @@ export default function ReserveTable() {
   const [loading, setLoading] = useState(false);
 
   const seatingOptions = [
-    { id: "Indoor Dining", label: "🍽️ Main Indoor Hall", desc: "Climate controlled & ambient lighting" },
-    { id: "Outdoor Terrace", label: "🌿 Garden Terrace", desc: "Fresh breeze & starry night views" },
-    { id: "Rooftop Lounge", label: "🍸 Rooftop Skyline", desc: "Panoramic city skyline & cocktails" },
-    { id: "VIP Booth", label: "👑 Private VIP Booth", desc: "Exclusive curtained luxury seating" },
+    { id: "Indoor Dining", label: "Main Dining Room", desc: "Climate controlled with soft evening lighting" },
+    { id: "Outdoor Terrace", label: "Garden Terrace", desc: "Open-air seating surrounded by greenery" },
+    { id: "Rooftop Lounge", label: "Rooftop Lounge", desc: "Elevated city views and evening breeze" },
+    { id: "VIP Booth", label: "Private Booth", desc: "Quiet curtained seating for intimate gatherings" },
   ];
 
   const handleSubmit = (e) => {
@@ -69,8 +69,8 @@ export default function ReserveTable() {
             <CheckCircle2 size={44} className="text-emerald-400" />
           </div>
 
-          <h2 className="fw-extrabold text-white mb-2">Table Reserved Successfully! 🎉</h2>
-          <p className="text-muted fs-6 mb-4">We are looking forward to hosting you at Thindaam Restaurant.</p>
+          <h2 className="font-display mb-2" style={{ fontSize: "2.2rem" }}>Table Reserved</h2>
+          <p className="text-muted mb-4">We look forward to hosting you at Thindaam Restaurant.</p>
 
           <div className="glass-card p-4 mb-4 text-start" style={{ background: "rgba(15, 23, 42, 0.7)" }}>
             <Row className="g-3">

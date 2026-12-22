@@ -29,10 +29,10 @@ export default function AdminAnalytics() {
   ];
 
   const categoryShareData = [
-    { name: "Main Course", value: 45, color: "#f43f5e" },
-    { name: "Starters", value: 25, color: "#6366f1" },
-    { name: "Desserts", value: 18, color: "#f59e0b" },
-    { name: "Beverages", value: 12, color: "#10b981" },
+    { name: "Main Course", value: 45, color: "#c9a25e" },
+    { name: "Starters", value: 25, color: "#b8563c" },
+    { name: "Desserts", value: 18, color: "#6c9a76" },
+    { name: "Beverages", value: 12, color: "#8c8378" },
   ];
 
   const [activeOrders, setActiveOrders] = useState([
@@ -132,15 +132,15 @@ export default function AdminAnalytics() {
                 <AreaChart data={revenueData}>
                   <defs>
                     <linearGradient id="colorRev" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#f43f5e" stopOpacity={0.4}/>
-                      <stop offset="95%" stopColor="#f43f5e" stopOpacity={0}/>
+                      <stop offset="5%" stopColor="#c9a25e" stopOpacity={0.32}/>
+                      <stop offset="95%" stopColor="#c9a25e" stopOpacity={0}/>
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-                  <XAxis dataKey="day" stroke="#94a3b8" />
-                  <YAxis stroke="#94a3b8" />
-                  <Tooltip contentStyle={{ background: "#0f172a", borderColor: "rgba(255,255,255,0.1)", borderRadius: "12px", color: "#fff" }} />
-                  <Area type="monotone" dataKey="revenue" stroke="#f43f5e" strokeWidth={3} fillOpacity={1} fill="url(#colorRev)" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(235,226,211,0.08)" />
+                  <XAxis dataKey="day" stroke="#9a9186" />
+                  <YAxis stroke="#9a9186" />
+                  <Tooltip contentStyle={{ background: "#1b1815", borderColor: "rgba(235,226,211,0.18)", borderRadius: "2px", color: "#f5f0e8" }} />
+                  <Area type="monotone" dataKey="revenue" stroke="#c9a25e" strokeWidth={2} fillOpacity={1} fill="url(#colorRev)" />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -184,11 +184,11 @@ export default function AdminAnalytics() {
             <div style={{ width: "100%", height: "240px" }}>
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={topDishesData} layout="vertical">
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-                  <XAxis type="number" stroke="#94a3b8" />
-                  <YAxis type="category" dataKey="name" stroke="#94a3b8" width={130} />
-                  <Tooltip contentStyle={{ background: "#0f172a", borderRadius: "8px" }} />
-                  <Bar dataKey="sales" fill="#6366f1" radius={[0, 8, 8, 0]} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(235,226,211,0.08)" />
+                  <XAxis type="number" stroke="#9a9186" />
+                  <YAxis type="category" dataKey="name" stroke="#c4bbb0" width={130} />
+                  <Tooltip contentStyle={{ background: "#1b1815", borderColor: "rgba(235,226,211,0.18)", borderRadius: "2px", color: "#f5f0e8" }} />
+                  <Bar dataKey="sales" fill="#c9a25e" radius={[0, 2, 2, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -213,14 +213,14 @@ export default function AdminAnalytics() {
                   <div className="text-muted small mb-3">{ord.items} • <strong>₹{ord.total}</strong></div>
 
                   <div className="d-flex gap-2">
-                    <button onClick={() => updateOrderStatus(ord.id, "Preparing")} className="btn-glass py-1 px-2 text-warning" style={{ fontSize: "0.75rem" }}>
-                      🍳 Cooking
+                    <button onClick={() => updateOrderStatus(ord.id, "Preparing")} className="btn-glass py-1 px-2" style={{ fontSize: "0.72rem", color: "#c9a25e" }}>
+                      Preparing
                     </button>
-                    <button onClick={() => updateOrderStatus(ord.id, "Out for Delivery")} className="btn-glass py-1 px-2 text-indigo-400" style={{ fontSize: "0.75rem" }}>
-                      🛵 Dispatch
+                    <button onClick={() => updateOrderStatus(ord.id, "Out for Delivery")} className="btn-glass py-1 px-2" style={{ fontSize: "0.72rem", color: "#f5f0e8" }}>
+                      Dispatch
                     </button>
-                    <button onClick={() => updateOrderStatus(ord.id, "Delivered")} className="btn-glass py-1 px-2 text-emerald-400" style={{ fontSize: "0.75rem" }}>
-                      ✅ Delivered
+                    <button onClick={() => updateOrderStatus(ord.id, "Delivered")} className="btn-glass py-1 px-2" style={{ fontSize: "0.72rem", color: "#9ec8a7" }}>
+                      Delivered
                     </button>
                   </div>
                 </div>
