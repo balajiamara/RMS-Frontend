@@ -4,16 +4,16 @@ import Container from "react-bootstrap/Container";
 import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import logo from "../assets/defaultt.png";
+import cartoonFoodBg from "../assets/cartoon-food.avif";
+import "../styles/NavbarPublic.css";
 
 export default function NavbarPublic() {
   return (
-    <Navbar expand="lg" className="py-3 sticky-top" style={{
-      background: "rgba(11, 15, 25, 0.85)",
-      backdropFilter: "blur(16px)",
-      WebkitBackdropFilter: "blur(16px)",
-      borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
-      zIndex: 1000
-    }}>
+    <Navbar
+      expand="lg"
+      className="py-3 sticky-top navbar-public"
+      style={{ backgroundImage: `url(${cartoonFoodBg})` }}
+    >
       <Container>
         {/* Left Brand */}
         <Navbar.Brand as={Link} to="/" className="d-flex align-items-center gap-3">
@@ -35,25 +35,25 @@ export default function NavbarPublic() {
             <span className="fw-extrabold fs-4 text-gradient-coral" style={{ letterSpacing: "-0.5px" }}>
               Thindaam
             </span>
-            <span style={{ fontSize: "0.7rem", color: "#94a3b8", letterSpacing: "1px" }} className="text-uppercase fw-semibold">
+            <span className="text-uppercase fw-semibold navbar-brand-sub">
               Gourmet Dining
             </span>
           </div>
         </Navbar.Brand>
 
-        <Navbar.Toggle aria-controls="public-navbar-nav" className="border-0 text-white" style={{ background: "rgba(255, 255, 255, 0.1)" }} />
+        <Navbar.Toggle aria-controls="public-navbar-nav" className="navbar-public-toggler" />
 
         <Navbar.Collapse id="public-navbar-nav">
           <Nav className="ms-auto align-items-lg-center gap-3 mt-3 mt-lg-0">
-            <Nav.Link as={NavLink} to="/" className="text-white-50 px-3 fw-medium" activeClassName="text-white fw-bold">
+            <Nav.Link as={NavLink} to="/" className="px-3 fw-medium navbar-public-link" activeClassName="text-white fw-bold">
               Home
             </Nav.Link>
 
-            <Nav.Link as={NavLink} to="/login" className="text-white-50 px-3 fw-medium">
+            <Nav.Link as={NavLink} to="/login" className="fw-medium navbar-public-btn-login">
               Sign In
             </Nav.Link>
 
-            <Link to="/register" className="btn-coral text-decoration-none text-center">
+            <Link to="/register" className="text-decoration-none navbar-public-btn-signup">
               Get Started
             </Link>
           </Nav>
