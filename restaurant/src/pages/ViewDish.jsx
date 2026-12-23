@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { normalizeTags } from "../components/TagSelector";
 
 const API_BASE =
   import.meta.env.VITE_API_BASE?.replace(/\/+$/, "") ||
@@ -77,6 +78,44 @@ export default function ViewDish() {
         <p className="text-muted mb-4" style={{ lineHeight: 1.7 }}>
           {dish.Ingredients}
         </p>
+
+        {(() => {
+          const foodList = normalizeTags(dish.food_tags);
+          const moodList = normalizeTags(dish.mood_tags);
+          if (!foodList.length && !moodList.length) return null;
+          return (
+            <div className="mb-4">
+              {foodList.length > 0 && (
+                <div className="mb-3">
+                  <h6 className="text-uppercase small mb-2" style={{ color: "#9a9186", letterSpacing: "0.1em" }}>
+                    Food Tags
+                  </h6>
+                  <div className="d-flex flex-wrap gap-2">
+                    {foodList.map((tag) => (
+                      <span key={`food-${tag}`} className="badge-coral">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {moodList.length > 0 && (
+                <div>
+                  <h6 className="text-uppercase small mb-2" style={{ color: "#9a9186", letterSpacing: "0.1em" }}>
+                    Mood Tags
+                  </h6>
+                  <div className="d-flex flex-wrap gap-2">
+                    {moodList.map((tag) => (
+                      <span key={`mood-${tag}`} className="badge-green">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })()}
 
         <div className="pt-3 border-top border-secondary d-flex justify-content-between align-items-center">
           <span className="text-muted small">Price</span>

@@ -1,15 +1,12 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import Container from "react-bootstrap/Container";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar, PieChart, Pie, Cell } from "recharts";
-import { TrendingUp, DollarSign, ShoppingBag, Users, Star, ArrowLeft, RefreshCw, CheckCircle, Clock } from "lucide-react";
+import { ArrowLeft, Plus } from "lucide-react";
+import "../styles/Admin.css";
 
 export default function AdminAnalytics() {
-  const [timeRange, setTimeRange] = useState("7d");
-
-  // Simulated Analytics Data
   const revenueData = [
     { day: "Mon", revenue: 14500, orders: 42 },
     { day: "Tue", revenue: 18200, orders: 58 },
@@ -29,10 +26,10 @@ export default function AdminAnalytics() {
   ];
 
   const categoryShareData = [
-    { name: "Main Course", value: 45, color: "#c9a25e" },
-    { name: "Starters", value: 25, color: "#b8563c" },
-    { name: "Desserts", value: 18, color: "#6c9a76" },
-    { name: "Beverages", value: 12, color: "#8c8378" },
+    { name: "Main Course", value: 45, color: "#9e7a39" },
+    { name: "Starters", value: 25, color: "#a64b33" },
+    { name: "Desserts", value: 18, color: "#4f7d58" },
+    { name: "Beverages", value: 12, color: "#7d7366" },
   ];
 
   const [activeOrders, setActiveOrders] = useState([
@@ -45,190 +42,212 @@ export default function AdminAnalytics() {
     setActiveOrders(activeOrders.map(o => o.id === id ? { ...o, status: newStatus } : o));
   };
 
+  const tooltipStyle = {
+    background: "#fcfaf6",
+    borderColor: "#d8cebe",
+    borderRadius: "3px",
+    color: "#1f1b17",
+    boxShadow: "0 8px 20px rgba(35,31,27,0.08)",
+  };
+
   return (
-    <Container className="py-4" style={{ maxWidth: "1150px" }}>
-      {/* Header */}
-      <div className="d-flex justify-content-between align-items-center mb-4">
-        <div>
-          <div className="badge-glass badge-indigo mb-2">
-            <TrendingUp size={14} className="text-indigo-400" />
-            <span>Executive Business Intelligence</span>
+    <div className="admin-shell">
+      <div className="admin-container">
+        {/* Header */}
+        <div className="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+          <div>
+            <span className="admin-eyebrow">Management Overview</span>
+            <h1 className="admin-title">Analytics</h1>
+            <p className="admin-subtitle">
+              Weekly sales performance, bestselling dishes, and active kitchen orders.
+            </p>
           </div>
-          <h2 className="display-6 fw-extrabold text-white mb-0">Admin <span className="text-gradient-indigo">Analytics Dashboard</span></h2>
+
+          <div className="d-flex flex-wrap gap-2">
+            <Link to="/add_item" className="admin-btn-primary">
+              <Plus size={15} />
+              <span>Add Dish</span>
+            </Link>
+            <Link to="/menu" className="admin-btn-secondary">
+              <ArrowLeft size={15} />
+              <span>Menu</span>
+            </Link>
+          </div>
         </div>
 
-        <Link to="/menu" className="btn-glass text-decoration-none d-inline-flex align-items-center gap-2">
-          <ArrowLeft size={16} />
-          <span>Back to Menu</span>
-        </Link>
-      </div>
+        {/* KPI Strip */}
+        <Row className="g-3 mb-4">
+          <Col xs={6} md={3}>
+            <div className="admin-kpi-card">
+              <div className="admin-kpi-label mb-2">Weekly Revenue</div>
+              <div className="admin-kpi-value mb-1">₹1,75,700</div>
+              <span className="small" style={{ color: "#3d6b47", fontWeight: 500 }}>+18.4% vs last week</span>
+            </div>
+          </Col>
 
-      {/* Top Stat Cards */}
-      <Row className="g-3 mb-4">
-        <Col xs={6} md={3}>
-          <div className="glass-card p-3 p-md-4">
-            <div className="d-flex justify-content-between align-items-center mb-2">
-              <span className="text-muted small">Total Revenue</span>
-              <div className="p-2 rounded-3" style={{ background: "rgba(244, 63, 94, 0.15)" }}>
-                <DollarSign size={18} className="text-rose-400" />
+          <Col xs={6} md={3}>
+            <div className="admin-kpi-card">
+              <div className="admin-kpi-label mb-2">Orders Fulfilled</div>
+              <div className="admin-kpi-value mb-1">535</div>
+              <span className="small" style={{ color: "#3d6b47", fontWeight: 500 }}>+12.1% growth</span>
+            </div>
+          </Col>
+
+          <Col xs={6} md={3}>
+            <div className="admin-kpi-card">
+              <div className="admin-kpi-label mb-2">Avg Order Value</div>
+              <div className="admin-kpi-value mb-1">₹328.40</div>
+              <span className="small" style={{ color: "#6e665c" }}>Per ticket</span>
+            </div>
+          </Col>
+
+          <Col xs={6} md={3}>
+            <div className="admin-kpi-card">
+              <div className="admin-kpi-label mb-2">Guest Rating</div>
+              <div className="admin-kpi-value mb-1">4.92</div>
+              <span className="small" style={{ color: "#3d6b47", fontWeight: 500 }}>98.6% positive</span>
+            </div>
+          </Col>
+        </Row>
+
+        {/* Charts */}
+        <Row className="g-4 mb-4">
+          <Col lg={8}>
+            <div className="admin-card h-100">
+              <div className="admin-card-header">
+                <h2 className="m-0" style={{ fontFamily: "var(--font-body)", fontSize: "0.95rem", fontWeight: 600, color: "#1f1b17" }}>
+                  Revenue Trend
+                </h2>
+                <span className="admin-badge admin-badge-gold">Last 7 Days</span>
               </div>
-            </div>
-            <h3 className="fw-extrabold text-white mb-1">₹1,75,700</h3>
-            <span className="text-emerald-400 small fw-semibold">↑ +18.4% this week</span>
-          </div>
-        </Col>
-
-        <Col xs={6} md={3}>
-          <div className="glass-card p-3 p-md-4">
-            <div className="d-flex justify-content-between align-items-center mb-2">
-              <span className="text-muted small">Orders Fulfilled</span>
-              <div className="p-2 rounded-3" style={{ background: "rgba(99, 102, 241, 0.15)" }}>
-                <ShoppingBag size={18} className="text-indigo-400" />
-              </div>
-            </div>
-            <h3 className="fw-extrabold text-white mb-1">535 Orders</h3>
-            <span className="text-emerald-400 small fw-semibold">↑ +12.1% growth</span>
-          </div>
-        </Col>
-
-        <Col xs={6} md={3}>
-          <div className="glass-card p-3 p-md-4">
-            <div className="d-flex justify-content-between align-items-center mb-2">
-              <span className="text-muted small">Avg Order Value</span>
-              <div className="p-2 rounded-3" style={{ background: "rgba(245, 158, 11, 0.15)" }}>
-                <TrendingUp size={18} className="text-warning" />
-              </div>
-            </div>
-            <h3 className="fw-extrabold text-white mb-1">₹328.40</h3>
-            <span className="text-muted small">Per customer ticket</span>
-          </div>
-        </Col>
-
-        <Col xs={6} md={3}>
-          <div className="glass-card p-3 p-md-4">
-            <div className="d-flex justify-content-between align-items-center mb-2">
-              <span className="text-muted small">Satisfaction Rating</span>
-              <div className="p-2 rounded-3" style={{ background: "rgba(16, 185, 129, 0.15)" }}>
-                <Star size={18} className="text-emerald-400" />
-              </div>
-            </div>
-            <h3 className="fw-extrabold text-white mb-1">4.92 ★</h3>
-            <span className="text-emerald-400 small fw-semibold">98.6% Positive</span>
-          </div>
-        </Col>
-      </Row>
-
-      {/* Revenue & Sales Chart Grid */}
-      <Row className="g-4 mb-4">
-        <Col lg={8}>
-          <div className="glass-card p-4 h-100">
-            <div className="d-flex justify-content-between align-items-center mb-4">
-              <h5 className="fw-bold text-white mb-0">Revenue Trend (Weekly Sales)</h5>
-              <span className="badge-glass">₹1,75,700 Total</span>
-            </div>
-
-            <div style={{ width: "100%", height: "280px" }}>
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={revenueData}>
-                  <defs>
-                    <linearGradient id="colorRev" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#c9a25e" stopOpacity={0.32}/>
-                      <stop offset="95%" stopColor="#c9a25e" stopOpacity={0}/>
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(235,226,211,0.08)" />
-                  <XAxis dataKey="day" stroke="#9a9186" />
-                  <YAxis stroke="#9a9186" />
-                  <Tooltip contentStyle={{ background: "#1b1815", borderColor: "rgba(235,226,211,0.18)", borderRadius: "2px", color: "#f5f0e8" }} />
-                  <Area type="monotone" dataKey="revenue" stroke="#c9a25e" strokeWidth={2} fillOpacity={1} fill="url(#colorRev)" />
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
-        </Col>
-
-        {/* Category Share Pie Chart */}
-        <Col lg={4}>
-          <div className="glass-card p-4 h-100 d-flex flex-column">
-            <h5 className="fw-bold text-white mb-4">Sales by Category</h5>
-            <div className="flex-grow-1 d-flex align-items-center justify-content-center" style={{ minHeight: "200px" }}>
-              <ResponsiveContainer width="100%" height={200}>
-                <PieChart>
-                  <Pie data={categoryShareData} cx="50%" cy="50%" innerRadius={55} outerRadius={80} paddingAngle={5} dataKey="value">
-                    {categoryShareData.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={entry.color} />
-                    ))}
-                  </Pie>
-                  <Tooltip contentStyle={{ background: "#0f172a", borderRadius: "8px" }} />
-                </PieChart>
-              </ResponsiveContainer>
-            </div>
-
-            <div className="d-flex flex-wrap gap-2 justify-content-center pt-3 border-top border-secondary">
-              {categoryShareData.map((cat) => (
-                <span key={cat.name} className="badge-glass" style={{ fontSize: "0.75rem" }}>
-                  <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: cat.color, display: "inline-block", marginRight: "4px" }} />
-                  {cat.name} ({cat.value}%)
-                </span>
-              ))}
-            </div>
-          </div>
-        </Col>
-      </Row>
-
-      {/* Top Dishes & Live Admin Order Manager */}
-      <Row className="g-4">
-        <Col lg={6}>
-          <div className="glass-card p-4 h-100">
-            <h5 className="fw-bold text-white mb-4">Top 5 Bestselling Dishes</h5>
-            <div style={{ width: "100%", height: "240px" }}>
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={topDishesData} layout="vertical">
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(235,226,211,0.08)" />
-                  <XAxis type="number" stroke="#9a9186" />
-                  <YAxis type="category" dataKey="name" stroke="#c4bbb0" width={130} />
-                  <Tooltip contentStyle={{ background: "#1b1815", borderColor: "rgba(235,226,211,0.18)", borderRadius: "2px", color: "#f5f0e8" }} />
-                  <Bar dataKey="sales" fill="#c9a25e" radius={[0, 2, 2, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
-        </Col>
-
-        {/* Live Admin Order Manager Table */}
-        <Col lg={6}>
-          <div className="glass-card p-4 h-100">
-            <div className="d-flex justify-content-between align-items-center mb-3">
-              <h5 className="fw-bold text-white mb-0">Live Kitchen Order Control</h5>
-              <span className="pulse-dot" title="Live Sync" />
-            </div>
-
-            <div className="d-flex flex-column gap-3">
-              {activeOrders.map((ord) => (
-                <div key={ord.id} className="glass-card p-3" style={{ background: "rgba(15, 23, 42, 0.6)" }}>
-                  <div className="d-flex justify-content-between align-items-center mb-1">
-                    <span className="fw-bold text-white">{ord.id} — {ord.customer}</span>
-                    <span className="badge-coral">{ord.status}</span>
-                  </div>
-                  <div className="text-muted small mb-3">{ord.items} • <strong>₹{ord.total}</strong></div>
-
-                  <div className="d-flex gap-2">
-                    <button onClick={() => updateOrderStatus(ord.id, "Preparing")} className="btn-glass py-1 px-2" style={{ fontSize: "0.72rem", color: "#c9a25e" }}>
-                      Preparing
-                    </button>
-                    <button onClick={() => updateOrderStatus(ord.id, "Out for Delivery")} className="btn-glass py-1 px-2" style={{ fontSize: "0.72rem", color: "#f5f0e8" }}>
-                      Dispatch
-                    </button>
-                    <button onClick={() => updateOrderStatus(ord.id, "Delivered")} className="btn-glass py-1 px-2" style={{ fontSize: "0.72rem", color: "#9ec8a7" }}>
-                      Delivered
-                    </button>
-                  </div>
+              <div className="admin-card-body">
+                <div style={{ width: "100%", height: "270px" }}>
+                  <ResponsiveContainer width="100%" height="100%">
+                    <AreaChart data={revenueData}>
+                      <defs>
+                        <linearGradient id="colorRevWarm" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="5%" stopColor="#9e7a39" stopOpacity={0.28} />
+                          <stop offset="95%" stopColor="#9e7a39" stopOpacity={0} />
+                        </linearGradient>
+                      </defs>
+                      <CartesianGrid strokeDasharray="3 3" stroke="#e6ddd0" />
+                      <XAxis dataKey="day" stroke="#6e665c" fontSize={12} />
+                      <YAxis stroke="#6e665c" fontSize={12} />
+                      <Tooltip contentStyle={tooltipStyle} />
+                      <Area type="monotone" dataKey="revenue" stroke="#9e7a39" strokeWidth={2} fillOpacity={1} fill="url(#colorRevWarm)" />
+                    </AreaChart>
+                  </ResponsiveContainer>
                 </div>
-              ))}
+              </div>
             </div>
-          </div>
-        </Col>
-      </Row>
-    </Container>
+          </Col>
+
+          <Col lg={4}>
+            <div className="admin-card h-100 d-flex flex-column">
+              <div className="admin-card-header">
+                <h2 className="m-0" style={{ fontFamily: "var(--font-body)", fontSize: "0.95rem", fontWeight: 600, color: "#1f1b17" }}>
+                  Sales by Category
+                </h2>
+              </div>
+              <div className="admin-card-body d-flex flex-column flex-grow-1">
+                <div className="flex-grow-1 d-flex align-items-center justify-content-center" style={{ minHeight: "190px" }}>
+                  <ResponsiveContainer width="100%" height={190}>
+                    <PieChart>
+                      <Pie data={categoryShareData} cx="50%" cy="50%" innerRadius={52} outerRadius={78} paddingAngle={4} dataKey="value">
+                        {categoryShareData.map((entry, index) => (
+                          <Cell key={`cell-${index}`} fill={entry.color} />
+                        ))}
+                      </Pie>
+                      <Tooltip contentStyle={tooltipStyle} />
+                    </PieChart>
+                  </ResponsiveContainer>
+                </div>
+
+                <div className="d-flex flex-wrap gap-2 justify-content-center pt-3" style={{ borderTop: "1px solid #e6ddd0" }}>
+                  {categoryShareData.map((cat) => (
+                    <span key={cat.name} className="admin-badge admin-badge-neutral" style={{ fontSize: "0.68rem" }}>
+                      <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: cat.color, display: "inline-block", marginRight: "6px" }} />
+                      {cat.name} ({cat.value}%)
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </Col>
+        </Row>
+
+        {/* Top Dishes & Kitchen Order Control */}
+        <Row className="g-4">
+          <Col lg={6}>
+            <div className="admin-card h-100">
+              <div className="admin-card-header">
+                <h2 className="m-0" style={{ fontFamily: "var(--font-body)", fontSize: "0.95rem", fontWeight: 600, color: "#1f1b17" }}>
+                  Top 5 Dishes
+                </h2>
+              </div>
+              <div className="admin-card-body">
+                <div style={{ width: "100%", height: "240px" }}>
+                  <ResponsiveContainer width="100%" height="100%">
+                    <BarChart data={topDishesData} layout="vertical">
+                      <CartesianGrid strokeDasharray="3 3" stroke="#e6ddd0" />
+                      <XAxis type="number" stroke="#6e665c" fontSize={12} />
+                      <YAxis type="category" dataKey="name" stroke="#3d362e" width={135} fontSize={12} />
+                      <Tooltip contentStyle={tooltipStyle} />
+                      <Bar dataKey="sales" fill="#231f1b" radius={[0, 3, 3, 0]} />
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>
+              </div>
+            </div>
+          </Col>
+
+          <Col lg={6}>
+            <div className="admin-card h-100">
+              <div className="admin-card-header">
+                <h2 className="m-0" style={{ fontFamily: "var(--font-body)", fontSize: "0.95rem", fontWeight: 600, color: "#1f1b17" }}>
+                  Kitchen Orders
+                </h2>
+                <span className="admin-badge admin-badge-sage">Active</span>
+              </div>
+              <div className="admin-card-body d-flex flex-column gap-3">
+                {activeOrders.map((ord) => (
+                  <div
+                    key={ord.id}
+                    className="p-3"
+                    style={{
+                      backgroundColor: "#f8f4ec",
+                      border: "1px solid #e0d6c6",
+                      borderRadius: "3px",
+                    }}
+                  >
+                    <div className="d-flex justify-content-between align-items-center mb-1">
+                      <span style={{ fontWeight: 600, color: "#1f1b17", fontSize: "0.92rem" }}>
+                        {ord.id} — {ord.customer}
+                      </span>
+                      <span className="admin-badge admin-badge-gold">{ord.status}</span>
+                    </div>
+                    <div className="small mb-3" style={{ color: "#5f584f" }}>
+                      {ord.items} · <strong style={{ color: "#1f1b17" }}>₹{ord.total}</strong>
+                    </div>
+
+                    <div className="d-flex flex-wrap gap-2">
+                      <button onClick={() => updateOrderStatus(ord.id, "Preparing")} className="admin-btn-sm">
+                        Preparing
+                      </button>
+                      <button onClick={() => updateOrderStatus(ord.id, "Out for Delivery")} className="admin-btn-sm">
+                        Dispatch
+                      </button>
+                      <button onClick={() => updateOrderStatus(ord.id, "Delivered")} className="admin-btn-sm">
+                        Delivered
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Col>
+        </Row>
+      </div>
+    </div>
   );
 }

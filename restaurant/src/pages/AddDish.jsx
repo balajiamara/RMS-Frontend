@@ -1,5 +1,11 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { ArrowLeft, ImagePlus } from "lucide-react";
+import TagSelector, {
+  PREDEFINED_FOOD_TAGS,
+  PREDEFINED_MOOD_TAGS,
+} from "../components/TagSelector";
+import "../styles/Admin.css";
 
 const API_BASE =
   import.meta.env.VITE_API_BASE?.replace(/\/+$/, "") || "https://rms-i0wj.onrender.com";
@@ -13,6 +19,8 @@ export default function AddDish() {
   const [Category, setCategory] = useState("");
   const [DishType, setDishType] = useState("Veg");
   const [Price, setPrice] = useState("");
+  const [foodTags, setFoodTags] = useState([]);
+  const [moodTags, setMoodTags] = useState([]);
   const [imageFile, setImageFile] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [msg, setMsg] = useState({ text: "", type: "" });
@@ -22,7 +30,7 @@ export default function AddDish() {
     setMsg({ text: "", type: "" });
 
     if (!DishId || !DishName) {
-      setMsg({ text: "DishId and DishName are required", type: "error" });
+      setMsg({ text: "Dish ID and dish name are required.", type: "error" });
       return;
     }
 
@@ -36,6 +44,8 @@ export default function AddDish() {
       form.append("Category", Category);
       form.append("DishType", DishType);
       form.append("Price", Price);
+      form.append("food_tags", JSON.stringify(foodTags));
+      form.append("mood_tags", JSON.stringify(moodTags));
 
       if (imageFile) {
         form.append("Image", imageFile);
@@ -52,365 +62,255 @@ export default function AddDish() {
         throw new Error(err.error || err.msg || `Status ${res.status}`);
       }
 
-      setMsg({ text: "✅ Dish added successfully!", type: "success" });
+      setMsg({ text: "Dish added to the menu.", type: "success" });
       setTimeout(() => nav("/menu"), 1200);
     } catch (e) {
-      setMsg({ text: e.message || "Add failed", type: "error" });
+      setMsg({ text: e.message || "Unable to add dish. Please try again.", type: "error" });
     } finally {
       setSubmitting(false);
     }
   };
 
   return (
-    <div style={styles.pageWrapper}>
-      <div style={styles.card}>
-        {/* Header */}
-        <div style={styles.header}>
-          <h2 style={styles.title}>➕ Add New Dish</h2>
+    <div className="admin-shell">
+      <div className="admin-container-narrow">
+        {/* Page Header */}
+        <div className="d-flex flex-column flex-sm-row justify-content-between align-items-sm-end gap-3 mb-4">
+          <div>
+            <span className="admin-eyebrow">Menu Management</span>
+            <h1 className="admin-title">Add New Dish</h1>
+            <p className="admin-subtitle">
+              Enter dish details, pricing, and a photo for the Thindaam menu.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => nav("/menu")}
+            className="admin-btn-secondary"
+          >
+            <ArrowLeft size={15} />
+            <span>Back to Menu</span>
+          </button>
         </div>
 
-        {/* Image Preview */}
-        <div style={styles.imagePreview}>
-          {imageFile ? (
-            <img
-              src={URL.createObjectURL(imageFile)}
-              alt="Preview"
-              style={styles.previewImg}
-            />
-          ) : (
-            <div style={styles.placeholderImg}>
-              <span style={{ fontSize: 48 }}>🍽️</span>
-              <p style={{ margin: "8px 0 0", color: "#9ca3af" }}>Upload an image</p>
+        {/* Form Card */}
+        <div className="admin-card">
+          <div className="admin-card-header">
+            <div>
+              <h2 className="m-0" style={{ fontFamily: "var(--font-body)", fontSize: "1rem", fontWeight: 600, color: "#1f1b17" }}>
+                Dish Information
+              </h2>
+              <span style={{ fontSize: "0.82rem", color: "#6e665c" }}>
+                Fields marked with * are required.
+              </span>
             </div>
-          )}
-        </div>
-
-        {/* Form */}
-        <form onSubmit={handleSubmit} style={styles.form}>
-          {/* Dish ID & Name Row */}
-          <div style={styles.row}>
-            <div style={styles.formGroupHalf}>
-              <label style={styles.label}>Dish ID *</label>
-              <input
-                type="text"
-                value={DishId}
-                onChange={(e) => setDishId(e.target.value)}
-                style={styles.input}
-                placeholder="e.g. 101"
-                required
-              />
-            </div>
-
-            <div style={styles.formGroupHalf}>
-              <label style={styles.label}>Dish Name *</label>
-              <input
-                type="text"
-                value={DishName}
-                onChange={(e) => setDishName(e.target.value)}
-                style={styles.input}
-                placeholder="Enter dish name"
-                required
-              />
-            </div>
+            <span className="admin-badge admin-badge-gold">New Entry</span>
           </div>
 
-          {/* Ingredients */}
-          <div style={styles.formGroup}>
-            <label style={styles.label}>Ingredients</label>
-            <textarea
-              value={Ingredients}
-              onChange={(e) => setIngredients(e.target.value)}
-              style={styles.textarea}
-              placeholder="List the ingredients..."
-              rows={3}
-            />
-          </div>
+          <div className="admin-card-body">
+            <form onSubmit={handleSubmit} className="admin-form">
+              {/* Dish ID & Name */}
+              <div className="admin-row">
+                <div className="admin-field">
+                  <label htmlFor="add-dish-id" className="admin-label">
+                    Dish ID<span className="admin-required">*</span>
+                  </label>
+                  <input
+                    id="add-dish-id"
+                    type="text"
+                    value={DishId}
+                    onChange={(e) => setDishId(e.target.value)}
+                    className="admin-input"
+                    placeholder="e.g. 101"
+                    required
+                  />
+                </div>
 
-          {/* Category & Dish Type Row */}
-          <div style={styles.row}>
-            <div style={styles.formGroupHalf}>
-              <label style={styles.label}>Category</label>
-              <select
-                value={Category}
-                onChange={(e) => setCategory(e.target.value)}
-                style={styles.select}
-              >
-                <option value="">Select Category</option>
-                <option value="Soups">Soups</option>
-                <option value="Starters">Starters</option>
-                <option value="Main Course">Main Course</option>
-                <option value="Desserts">Desserts</option>
-                <option value="Beverages">Beverages</option>
-              </select>
-            </div>
+                <div className="admin-field">
+                  <label htmlFor="add-dish-name" className="admin-label">
+                    Dish Name<span className="admin-required">*</span>
+                  </label>
+                  <input
+                    id="add-dish-name"
+                    type="text"
+                    value={DishName}
+                    onChange={(e) => setDishName(e.target.value)}
+                    className="admin-input"
+                    placeholder="e.g. Smoked Butter Chicken"
+                    required
+                  />
+                </div>
+              </div>
 
-            <div style={styles.formGroupHalf}>
-              <label style={styles.label}>Dish Type</label>
-              <div style={styles.toggleContainer}>
+              {/* Ingredients */}
+              <div className="admin-field">
+                <label htmlFor="add-dish-ingredients" className="admin-label">
+                  Ingredients &amp; Description
+                </label>
+                <textarea
+                  id="add-dish-ingredients"
+                  value={Ingredients}
+                  onChange={(e) => setIngredients(e.target.value)}
+                  className="admin-textarea"
+                  placeholder="Key ingredients, preparation notes, or flavor profile..."
+                  rows={3}
+                />
+              </div>
+
+              {/* Category & Dietary Type */}
+              <div className="admin-row">
+                <div className="admin-field">
+                  <label htmlFor="add-dish-category" className="admin-label">
+                    Category
+                  </label>
+                  <select
+                    id="add-dish-category"
+                    value={Category}
+                    onChange={(e) => setCategory(e.target.value)}
+                    className="admin-select"
+                  >
+                    <option value="">Select category</option>
+                    <option value="Soups">Soups</option>
+                    <option value="Starters">Starters</option>
+                    <option value="Main Course">Main Course</option>
+                    <option value="Desserts">Desserts</option>
+                    <option value="Beverages">Beverages</option>
+                  </select>
+                </div>
+
+                <div className="admin-field">
+                  <span className="admin-label">Dietary Type</span>
+                  <div className="admin-toggle-group" role="group" aria-label="Dietary type">
+                    <button
+                      type="button"
+                      onClick={() => setDishType("Veg")}
+                      className={`admin-toggle-btn ${DishType === "Veg" ? "active-veg" : ""}`}
+                    >
+                      <span className="admin-diet-dot admin-diet-dot-veg" />
+                      <span>Veg</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setDishType("Non-Veg")}
+                      className={`admin-toggle-btn ${DishType === "Non-Veg" ? "active-nonveg" : ""}`}
+                    >
+                      <span className="admin-diet-dot admin-diet-dot-nonveg" />
+                      <span>Non-Veg</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Price */}
+              <div className="admin-row">
+                <div className="admin-field">
+                  <label htmlFor="add-dish-price" className="admin-label">
+                    Price
+                  </label>
+                  <div className="admin-price-wrap">
+                    <span className="admin-price-prefix">₹</span>
+                    <input
+                      id="add-dish-price"
+                      type="number"
+                      value={Price}
+                      onChange={(e) => setPrice(e.target.value)}
+                      className="admin-input"
+                      placeholder="299"
+                      min="0"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Food & Mood Tags */}
+              <TagSelector
+                id="add-food-tags"
+                label="Food Tags"
+                hint="Describe flavor, texture, or nutrition (e.g., Spicy, Crispy, High-Protein)."
+                predefinedTags={PREDEFINED_FOOD_TAGS}
+                selectedTags={foodTags}
+                onChange={setFoodTags}
+                placeholder="Add custom food tag and press Enter"
+                variant="food"
+              />
+
+              <TagSelector
+                id="add-mood-tags"
+                label="Mood Tags"
+                hint="Help Chef AI match this dish to occasions and cravings."
+                predefinedTags={PREDEFINED_MOOD_TAGS}
+                selectedTags={moodTags}
+                onChange={setMoodTags}
+                placeholder="Add custom mood tag and press Enter"
+                variant="mood"
+              />
+
+              {/* Image Preview & Upload */}
+              <div className="admin-field">
+                <label htmlFor="add-dish-image" className="admin-label">
+                  Dish Photograph
+                </label>
+                <div className="admin-upload-grid">
+                  <div className="admin-preview-box">
+                    {imageFile ? (
+                      <img src={URL.createObjectURL(imageFile)} alt="Dish preview" />
+                    ) : (
+                      <>
+                        <ImagePlus size={26} style={{ color: "#9b8e7b", marginBottom: 6 }} />
+                        <span>No image selected</span>
+                      </>
+                    )}
+                  </div>
+
+                  <label htmlFor="add-dish-image" className="admin-upload-dropzone mb-0">
+                    <span className="admin-upload-title">
+                      {imageFile ? imageFile.name : "Upload a dish photo"}
+                    </span>
+                    <p className="admin-upload-hint">
+                      Recommended: landscape photo (JPG, PNG, or WEBP).
+                    </p>
+                    <input
+                      id="add-dish-image"
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => setImageFile(e.target.files[0])}
+                      className="admin-file-input"
+                    />
+                  </label>
+                </div>
+              </div>
+
+              {/* Feedback Message */}
+              {msg.text && (
+                <div
+                  role="alert"
+                  className={`admin-alert ${msg.type === "error" ? "admin-alert-error" : "admin-alert-success"}`}
+                >
+                  {msg.text}
+                </div>
+              )}
+
+              {/* Actions */}
+              <div className="admin-actions">
                 <button
                   type="button"
-                  onClick={() => setDishType("Veg")}
-                  style={{
-                    ...styles.toggleBtn,
-                    ...(DishType === "Veg" ? styles.toggleActiveVeg : {}),
-                  }}
+                  onClick={() => nav("/menu")}
+                  className="admin-btn-secondary"
                 >
-                  🥬 Veg
+                  Cancel
                 </button>
                 <button
-                  type="button"
-                  onClick={() => setDishType("Non-Veg")}
-                  style={{
-                    ...styles.toggleBtn,
-                    ...(DishType === "Non-Veg" ? styles.toggleActiveNonVeg : {}),
-                  }}
+                  type="submit"
+                  disabled={submitting}
+                  className="admin-btn-primary"
                 >
-                  🍖 Non-Veg
+                  {submitting ? "Adding Dish..." : "Add Dish"}
                 </button>
               </div>
-            </div>
+            </form>
           </div>
-
-          {/* Price */}
-          <div style={styles.formGroup}>
-            <label style={styles.label}>Price (₹)</label>
-            <input
-              type="number"
-              value={Price}
-              onChange={(e) => setPrice(e.target.value)}
-              style={styles.input}
-              placeholder="e.g. 299"
-              min="0"
-            />
-          </div>
-
-          {/* Image Upload */}
-          <div style={styles.formGroup}>
-            <label style={styles.label}>Dish Image</label>
-            <input
-              type="file"
-              accept="image/*"
-              onChange={(e) => setImageFile(e.target.files[0])}
-              style={styles.fileInput}
-            />
-          </div>
-
-          {/* Message */}
-          {msg.text && (
-            <div
-              style={{
-                ...styles.message,
-                background: msg.type === "error" ? "#fee2e2" : "#d1fae5",
-                color: msg.type === "error" ? "#dc2626" : "#059669",
-              }}
-            >
-              {msg.text}
-            </div>
-          )}
-
-          {/* Buttons */}
-          <div style={styles.buttonRow}>
-            <button
-              type="button"
-              onClick={() => nav("/menu")}
-              style={styles.cancelBtn}
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              disabled={submitting}
-              style={{
-                ...styles.submitBtn,
-                opacity: submitting ? 0.7 : 1,
-              }}
-            >
-              {submitting ? "Adding..." : "➕ Add Dish"}
-            </button>
-          </div>
-        </form>
+        </div>
       </div>
     </div>
   );
 }
-
-const styles = {
-  pageWrapper: {
-    minHeight: "calc(100vh - 80px)",
-    background: "transparent",
-    padding: "40px 20px",
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "flex-start",
-  },
-  card: {
-    background: "rgba(21, 30, 47, 0.85)",
-    backdropFilter: "blur(16px)",
-    WebkitBackdropFilter: "blur(16px)",
-    border: "1px solid rgba(255, 255, 255, 0.12)",
-    borderRadius: 20,
-    boxShadow: "0 20px 60px rgba(0,0,0,0.45)",
-    padding: 32,
-    maxWidth: 580,
-    width: "100%",
-    color: "#f8fafc",
-  },
-  header: {
-    marginBottom: 20,
-    paddingBottom: 16,
-    borderBottom: "1px solid rgba(255, 255, 255, 0.12)",
-  },
-  title: {
-    margin: 0,
-    fontSize: 24,
-    fontWeight: 700,
-    color: "#f8fafc",
-  },
-  imagePreview: {
-    width: "100%",
-    height: 180,
-    borderRadius: 12,
-    overflow: "hidden",
-    marginBottom: 24,
-    background: "rgba(15, 23, 42, 0.7)",
-    border: "1px solid rgba(255, 255, 255, 0.1)",
-  },
-  previewImg: {
-    width: "100%",
-    height: "100%",
-    objectFit: "cover",
-  },
-  placeholderImg: {
-    width: "100%",
-    height: "100%",
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    justifyContent: "center",
-    color: "#cbd5e1",
-  },
-  form: {
-    display: "flex",
-    flexDirection: "column",
-    gap: 20,
-  },
-  formGroup: {
-    display: "flex",
-    flexDirection: "column",
-    gap: 6,
-  },
-  formGroupHalf: {
-    flex: "1 1 200px",
-    display: "flex",
-    flexDirection: "column",
-    gap: 6,
-  },
-  row: {
-    display: "flex",
-    flexWrap: "wrap",
-    gap: 16,
-  },
-  label: {
-    fontSize: 14,
-    fontWeight: 600,
-    color: "#e2e8f0",
-  },
-  input: {
-    padding: "12px 14px",
-    borderRadius: 10,
-    border: "1px solid rgba(255, 255, 255, 0.18)",
-    background: "rgba(15, 23, 42, 0.8)",
-    color: "#f8fafc",
-    fontSize: 15,
-    outline: "none",
-  },
-  textarea: {
-    padding: "12px 14px",
-    borderRadius: 10,
-    border: "1px solid rgba(255, 255, 255, 0.18)",
-    background: "rgba(15, 23, 42, 0.8)",
-    color: "#f8fafc",
-    fontSize: 15,
-    outline: "none",
-    resize: "vertical",
-    fontFamily: "inherit",
-  },
-  select: {
-    padding: "12px 14px",
-    borderRadius: 10,
-    border: "1px solid rgba(255, 255, 255, 0.18)",
-    background: "#0f172a",
-    color: "#f8fafc",
-    fontSize: 15,
-    cursor: "pointer",
-  },
-  toggleContainer: {
-    display: "flex",
-    gap: 8,
-  },
-  toggleBtn: {
-    flex: 1,
-    padding: "10px 12px",
-    borderRadius: 10,
-    border: "1px solid rgba(255, 255, 255, 0.18)",
-    background: "rgba(15, 23, 42, 0.7)",
-    color: "#cbd5e1",
-    fontSize: 14,
-    fontWeight: 500,
-    cursor: "pointer",
-    transition: "all 0.2s",
-  },
-  toggleActiveVeg: {
-    borderColor: "#10b981",
-    background: "rgba(16, 185, 129, 0.2)",
-    color: "#6ee7b7",
-  },
-  toggleActiveNonVeg: {
-    borderColor: "#f43f5e",
-    background: "rgba(244, 63, 94, 0.2)",
-    color: "#fda4af",
-  },
-  fileInput: {
-    padding: 10,
-    border: "2px dashed rgba(255, 255, 255, 0.2)",
-    borderRadius: 10,
-    background: "rgba(15, 23, 42, 0.7)",
-    color: "#e2e8f0",
-    cursor: "pointer",
-  },
-  message: {
-    padding: "12px 16px",
-    borderRadius: 10,
-    fontSize: 14,
-    fontWeight: 500,
-    textAlign: "center",
-  },
-  buttonRow: {
-    display: "flex",
-    gap: 12,
-    marginTop: 8,
-  },
-  cancelBtn: {
-    flex: 1,
-    padding: "14px 20px",
-    borderRadius: 12,
-    border: "1px solid rgba(255, 255, 255, 0.18)",
-    background: "rgba(255, 255, 255, 0.06)",
-    fontSize: 15,
-    fontWeight: 600,
-    color: "#f8fafc",
-    cursor: "pointer",
-  },
-  submitBtn: {
-    flex: 2,
-    padding: "14px 20px",
-    borderRadius: 12,
-    border: "none",
-    background: "linear-gradient(135deg, #f43f5e 0%, #fb923c 100%)",
-    fontSize: 15,
-    fontWeight: 600,
-    color: "#fff",
-    cursor: "pointer",
-    boxShadow: "0 4px 15px rgba(244, 63, 94, 0.35)",
-  },
-};

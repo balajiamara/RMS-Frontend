@@ -148,6 +148,7 @@
 
 import { useEffect, useState } from "react";
 import { apiGet, apiPost, apiDelete, apiPutForm } from "../api/api";
+import "../styles/Admin.css";
 
 export default function ManageUsers() {
   const [users, setUsers] = useState([]);
@@ -205,70 +206,77 @@ const updateUser = (id) => {
 
 
   return (
-    <div className="container py-4" style={{ maxWidth: 1050 }}>
-      <div className="mb-4">
-        <div className="badge-glass badge-indigo mb-2">Admin Management</div>
-        <h1 className="display-6 fw-extrabold text-white mb-0">
-          All <span className="text-gradient-coral">Users</span>
-        </h1>
-      </div>
+    <div className="admin-shell">
+      <div className="admin-container">
+        <div className="d-flex flex-column flex-sm-row justify-content-between align-items-sm-end gap-3 mb-4">
+          <div>
+            <span className="admin-eyebrow">Admin Management</span>
+            <h1 className="admin-title">Users</h1>
+            <p className="admin-subtitle">
+              Manage registered accounts, roles, and access permissions.
+            </p>
+          </div>
+          <span className="admin-badge admin-badge-gold">
+            {users.length} {users.length === 1 ? "Account" : "Accounts"}
+          </span>
+        </div>
 
-      <div className="glass-card overflow-hidden">
-        <div className="table-responsive">
-          <table className="table table-glass">
-            <thead>
-              <tr>
-                <th>User ID</th>
-                <th>Username</th>
-                <th>Email</th>
-                <th>Role</th>
-                <th className="text-end">Actions</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              {users.map(u => (
-                <tr key={u.Userid}>
-                  <td className="text-muted fw-semibold">{u.Userid}</td>
-                  <td className="text-white fw-semibold">{u.Username}</td>
-                  <td className="text-muted">{u.Email}</td>
-                  <td>
-                    <span className={u.Role?.toLowerCase() === "admin" ? "badge-glass badge-coral" : "badge-glass badge-green"}>
-                      {u.Role}
-                    </span>
-                  </td>
-
-                  <td className="text-end">
-                    <div className="d-inline-flex flex-wrap gap-2 justify-content-end">
-                      <button
-                        className="btn-glass py-1 px-3 text-emerald-400"
-                        style={{ fontSize: "0.82rem" }}
-                        onClick={() => updateUser(u.Userid)}
-                      >
-                        Update
-                      </button>
-
-                      <button
-                        className="btn-glass py-1 px-3 text-indigo-400"
-                        style={{ fontSize: "0.82rem" }}
-                        onClick={() => promoteUser(u.Userid)}
-                      >
-                        Promote
-                      </button>
-
-                      <button
-                        className="btn-glass py-1 px-3 text-rose-400"
-                        style={{ fontSize: "0.82rem" }}
-                        onClick={() => deleteUser(u.Userid)}
-                      >
-                        Delete
-                      </button>
-                    </div>
-                  </td>
+        <div className="admin-card overflow-hidden">
+          <div className="table-responsive">
+            <table className="table admin-table">
+              <thead>
+                <tr>
+                  <th>User ID</th>
+                  <th>Username</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th className="text-end">Actions</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+
+              <tbody>
+                {users.map(u => (
+                  <tr key={u.Userid}>
+                    <td style={{ color: "#6e665c", fontWeight: 500, fontVariantNumeric: "tabular-nums" }}>
+                      {u.Userid}
+                    </td>
+                    <td style={{ fontWeight: 600, color: "#1f1b17" }}>{u.Username}</td>
+                    <td style={{ color: "#5f584f" }}>{u.Email}</td>
+                    <td>
+                      <span className={u.Role?.toLowerCase() === "admin" ? "admin-badge admin-badge-gold" : "admin-badge admin-badge-sage"}>
+                        {u.Role}
+                      </span>
+                    </td>
+
+                    <td className="text-end">
+                      <div className="d-inline-flex flex-wrap gap-2 justify-content-end">
+                        <button
+                          className="admin-btn-sm"
+                          onClick={() => updateUser(u.Userid)}
+                        >
+                          Update
+                        </button>
+
+                        <button
+                          className="admin-btn-sm"
+                          onClick={() => promoteUser(u.Userid)}
+                        >
+                          Promote
+                        </button>
+
+                        <button
+                          className="admin-btn-sm admin-btn-sm-danger"
+                          onClick={() => deleteUser(u.Userid)}
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>

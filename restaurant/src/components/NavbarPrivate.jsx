@@ -27,41 +27,59 @@ export default function NavbarPrivate() {
   return (
     <Navbar
       expand="lg"
-      className="py-3 sticky-top"
+      className="py-2 sticky-top"
       style={{
-        backgroundColor: "#141210",
-        borderBottom: "1px solid rgba(235, 226, 211, 0.14)",
+        backgroundColor: "rgba(20, 18, 16, 0.96)",
+        backdropFilter: "blur(8px)",
+        WebkitBackdropFilter: "blur(8px)",
+        borderBottom: "1px solid rgba(201, 162, 94, 0.24)",
+        boxShadow: "0 4px 20px rgba(0, 0, 0, 0.2)",
         zIndex: 1000,
       }}
     >
       <Container>
-        {/* Left Brand */}
-        <Navbar.Brand as={Link} to="/home" className="d-flex align-items-center gap-3">
+        {/* Left Brand — matched to Login page logo appearance & proportions */}
+        <Navbar.Brand
+          as={Link}
+          to="/home"
+          className="d-flex align-items-center gap-3"
+          style={{
+            padding: "5px 14px 5px 7px",
+            borderRadius: "6px",
+            background: "rgba(28, 24, 20, 0.9)",
+            border: "1px solid rgba(235, 226, 211, 0.16)",
+          }}
+        >
           <div
             style={{
-              border: "1px solid rgba(201, 162, 94, 0.45)",
-              padding: "2px",
-              borderRadius: "3px",
+              padding: "2px 4px",
+              borderRadius: "4px",
+              border: "1px solid rgba(201, 162, 94, 0.55)",
+              background: "rgba(20, 18, 16, 0.95)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              flexShrink: 0,
             }}
           >
             <img
               src={logo}
               alt="Thindaam Logo"
-              width="38"
-              height="34"
-              style={{ borderRadius: "2px", objectFit: "cover", display: "block" }}
+              width="64"
+              height="44"
+              style={{ width: "64px", height: "44px", objectFit: "contain", display: "block" }}
             />
           </div>
           <div className="d-flex flex-column" style={{ lineHeight: 1.05 }}>
             <span
               className="font-display"
-              style={{ fontSize: "1.6rem", fontWeight: 600, color: "#f5f0e8", letterSpacing: "0.02em" }}
+              style={{ fontSize: "1.7rem", fontWeight: 600, color: "#f5f0e8", letterSpacing: "0.025em", whiteSpace: "nowrap" }}
             >
               Thindaam
             </span>
             <span
-              className="text-uppercase"
-              style={{ fontSize: "0.6rem", color: "#9a9186", letterSpacing: "0.2em" }}
+              className="text-uppercase fw-medium"
+              style={{ fontSize: "0.62rem", color: "#c9a25e", letterSpacing: "0.2em", marginTop: "2px", whiteSpace: "nowrap" }}
             >
               {isAdmin ? "Management" : "Fine Dining"}
             </span>

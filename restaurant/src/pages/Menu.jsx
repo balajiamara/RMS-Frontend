@@ -6,6 +6,7 @@ import Col from "react-bootstrap/Col";
 import Modal from "react-bootstrap/Modal";
 import { Search, Filter, Plus, ShoppingBag, Bot, Star, Sparkles, Trash2, Edit3, Eye, Flame } from "lucide-react";
 import { AuthContext } from "../context/AuthContext";
+import { normalizeTags } from "../components/TagSelector";
 
 const API_BASE =
   import.meta.env.VITE_API_BASE?.replace(/\/+$/, "") ||
@@ -196,13 +197,29 @@ export default function MenuPage() {
       <Row className="g-3 align-items-center mb-5">
         <Col md={5} lg={4}>
           <div className="position-relative">
-            <Search size={16} className="position-absolute" style={{ top: "13px", left: "14px", color: "#9a9186" }} />
+            <Search
+              size={16}
+              style={{
+                position: "absolute",
+                top: "50%",
+                left: "14px",
+                transform: "translateY(-50%)",
+                color: "#9a9186",
+                pointerEvents: "none",
+                zIndex: 2,
+              }}
+            />
+
             <input
               type="text"
               placeholder="Search dishes or ingredients"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="glass-input w-100 ps-5"
+              className="glass-input w-100"
+              style={{
+                paddingLeft: "44px",
+                boxSizing: "border-box",
+              }}
             />
           </div>
         </Col>
@@ -327,7 +344,7 @@ export default function MenuPage() {
 
                   {/* Description */}
                   <p
-                    className="small mb-3 flex-grow-1"
+                    className="small mb-2 flex-grow-1"
                     style={{
                       color: "#b8afa2",
                       display: "-webkit-box",
@@ -340,6 +357,30 @@ export default function MenuPage() {
                   >
                     {it.Ingredients}
                   </p>
+
+                  {/* Food & Mood Tags preview */}
+                  {(() => {
+                    const foodList = normalizeTags(it.food_tags);
+                    const moodList = normalizeTags(it.mood_tags);
+                    const previewTags = [
+                      ...foodList.map((t) => ({ label: t, kind: "food" })),
+                      ...moodList.map((t) => ({ label: t, kind: "mood" })),
+                    ].slice(0, 3);
+                    if (!previewTags.length) return null;
+                    return (
+                      <div className="d-flex flex-wrap gap-1 mb-3">
+                        {previewTags.map((tag) => (
+                          <span
+                            key={`${tag.kind}-${tag.label}`}
+                            className={tag.kind === "food" ? "badge-coral" : "badge-green"}
+                            style={{ fontSize: "0.62rem", padding: "2px 7px" }}
+                          >
+                            {tag.label}
+                          </span>
+                        ))}
+                      </div>
+                    );
+                  })()}
 
                   {/* Actions */}
                   <div className="d-flex align-items-center justify-content-between mt-auto pt-2">
@@ -416,6 +457,43 @@ export default function MenuPage() {
             <p className="mb-4" style={{ color: "#c4bbb0", lineHeight: 1.7 }}>
               {selectedDish.Ingredients}
             </p>
+            {(() => {
+              const foodList = normalizeTags(selectedDish.food_tags);
+              const moodList = normalizeTags(selectedDish.mood_tags);
+              if (!foodList.length && !moodList.length) return null;
+              return (
+                <div className="mb-4">
+                  {foodList.length > 0 && (
+                    <div className="mb-3">
+                      <h6 className="text-uppercase small mb-2" style={{ color: "#9a9186", letterSpacing: "0.1em" }}>
+                        Food Tags
+                      </h6>
+                      <div className="d-flex flex-wrap gap-2">
+                        {foodList.map((tag) => (
+                          <span key={`food-${tag}`} className="badge-coral">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {moodList.length > 0 && (
+                    <div>
+                      <h6 className="text-uppercase small mb-2" style={{ color: "#9a9186", letterSpacing: "0.1em" }}>
+                        Mood Tags
+                      </h6>
+                      <div className="d-flex flex-wrap gap-2">
+                        {moodList.map((tag) => (
+                          <span key={`mood-${tag}`} className="badge-green">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })()}
             <div className="d-flex justify-content-between align-items-center pt-3 border-top border-secondary">
               <span className="font-display tabular-nums" style={{ fontSize: "1.7rem", color: "#c9a25e" }}>
                 ₹{selectedDish.Price}
